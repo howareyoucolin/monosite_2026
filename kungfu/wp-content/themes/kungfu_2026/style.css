@@ -1042,6 +1042,46 @@ html.menu-drawer-open {
 	overflow-wrap: anywhere;
 }
 
+.character-entry__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+	align-items: start;
+	gap: 1.5rem;
+	margin-bottom: 2.5rem;
+}
+
+.character-facts {
+	width: 100%;
+	min-width: 0;
+	table-layout: fixed;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+.character-facts caption {
+	padding: 0.75rem 1rem;
+	background: var(--shade);
+	border-bottom: 2px solid var(--rule);
+	color: var(--ink-strong);
+	font-size: 1.05rem;
+	font-weight: 600;
+	text-align: left;
+}
+
+.character-facts th,
+.character-facts td {
+	padding: 0.65rem 0.75rem;
+	border-bottom: 1px solid var(--rule-soft);
+	text-align: left;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.character-facts th {
+	width: 43%;
+	font-weight: 500;
+}
+
 .character-entry__body h2,
 .character-entry__body h3 {
 	padding-bottom: 0.5rem;

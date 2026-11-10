@@ -18,6 +18,7 @@ while ( have_posts() ) :
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="character-entry__portrait"><?php the_post_thumbnail( 'large' ); ?></figure>
 			<?php endif; ?>
+			<?php kungfu_2026_the_character_facts(); ?>
 			<div class="chapter-body character-entry__body"><?php the_content(); ?></div>
 			<?php wp_link_pages(); ?>
 			<?php edit_post_link( __( 'Edit character', 'kungfu_2026' ), '<p class="character-entry__edit">', '</p>' ); ?>
