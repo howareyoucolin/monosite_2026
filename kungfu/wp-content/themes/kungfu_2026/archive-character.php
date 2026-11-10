@@ -10,14 +10,21 @@ get_header();
 	<?php if ( have_posts() ) : ?>
 		<div class="character-directory__grid">
 			<?php while ( have_posts() ) : the_post(); ?>
+				<?php $character_profile = '1' === get_post_meta( get_the_ID(), '_akw_character_structured', true ) ? kungfu_2026_get_character_document( get_the_ID() ) : null; ?>
 				<article <?php post_class( 'character-card' ); ?>>
 					<a class="character-card__link" href="<?php the_permalink(); ?>">
-						<?php if ( has_post_thumbnail() ) : ?>
+						<?php if ( $character_profile && preg_match( '#^https?://#i', $character_profile['appearance']['portrait'] ) ) : ?>
+							<img class="character-card__portrait" src="<?php echo esc_url( $character_profile['appearance']['portrait'] ); ?>" alt="" loading="lazy">
+						<?php elseif ( has_post_thumbnail() ) : ?>
 							<?php the_post_thumbnail( 'medium', array( 'class' => 'character-card__portrait', 'alt' => '' ) ); ?>
 						<?php endif; ?>
-						<h2><?php the_title(); ?></h2>
+						<h3><?php the_title(); ?></h3>
 					</a>
-					<?php if ( has_excerpt() ) : the_excerpt(); endif; ?>
+					<?php if ( has_excerpt() ) : ?>
+						<?php the_excerpt(); ?>
+					<?php elseif ( $character_profile && '' !== $character_profile['overview'] ) : ?>
+						<p><?php echo esc_html( wp_trim_words( $character_profile['overview'], 35 ) ); ?></p>
+					<?php endif; ?>
 				</article>
 			<?php endwhile; ?>
 		</div>

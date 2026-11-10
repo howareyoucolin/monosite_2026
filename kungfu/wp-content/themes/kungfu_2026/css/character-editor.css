@@ -1,0 +1,24 @@
+#akw-character-editor { margin-top: 20px; }
+#akw-character-editor > h2 { padding: 16px 20px; margin: 0; border-bottom: 1px solid #dcdcde; font-size: 18px; }
+.akw-character-editor__inner { padding: 20px; }
+.akw-character-editor__toggle { display: block; margin-bottom: 12px; font-weight: 600; }
+.akw-character-field { margin: 14px 0; min-width: 0; }
+.akw-character-field > label { display: block; font-weight: 600; margin-bottom: 6px; }
+.akw-character-field textarea { resize: vertical; }
+.akw-character-field .description { display: block; margin-top: 4px; }
+.akw-character-field > .button { margin: 6px 6px 0 0; }
+.akw-character-section, #akw-character-transfer { border: 1px solid #dcdcde; margin: 16px 0; border-radius: 4px; }
+.akw-character-section > summary, #akw-character-transfer > summary, .akw-character-legacy > summary { padding: 14px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.akw-character-section[open] > summary { border-bottom: 1px solid #dcdcde; background: #f6f7f7; }
+.akw-character-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 20px; padding: 0 16px; }
+.akw-character-repeater { padding: 16px; }
+.akw-character-row { padding: 4px 16px 16px; border: 1px solid #dcdcde; margin-bottom: 20px; }
+.akw-character-row legend { font-weight: 600; padding: 0 6px; }
+.akw-character-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#akw-character-transfer[open] { padding: 0 16px 16px; }
+#akw-character-transfer > label { display: block; margin: 12px 0 6px; font-weight: 600; }
+#akw-character-message { min-height: 1.5em; }
+.akw-character-error { color: #b32d2e; font-weight: 600; }
+.akw-character-media-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.akw-character-media-preview img { max-width: 140px; max-height: 140px; object-fit: contain; }
+.akw-character-legacy { background: #fff; border: 1px solid #dcdcde; padding: 8px; margin: 16px 0; }

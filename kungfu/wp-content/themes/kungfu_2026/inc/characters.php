@@ -11,22 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'AKW_CHARACTER', 'character' );
 
-/** Register the wiki and an editable starting outline for new entries. */
+/** Register the character wiki; structured profiles provide the shared layout. */
 function kungfu_2026_register_characters() {
-	$sections = array(
-		'overview'     => array( __( 'Overview', 'kungfu_2026' ), __( 'Aliases, role, affiliations, and a short introduction…', 'kungfu_2026' ) ),
-		'appearance'   => array( __( 'Appearance', 'kungfu_2026' ), __( 'Face, build, hair, clothing, and distinguishing features. Add reference images or a gallery here…', 'kungfu_2026' ) ),
-		'skills'       => array( __( 'Skills & abilities', 'kungfu_2026' ), __( 'Fighting styles, techniques, strengths, limits, and weaknesses…', 'kungfu_2026' ) ),
-		'equipment'    => array( __( 'Weapons & equipment', 'kungfu_2026' ), __( 'Weapons, signature items, and their properties…', 'kungfu_2026' ) ),
-		'background'   => array( __( 'Personality & background', 'kungfu_2026' ), __( 'Motivations, history, and important relationships…', 'kungfu_2026' ) ),
-		'references'   => array( __( 'References', 'kungfu_2026' ), __( 'Link to source chapters and visual references; include image credits and notes…', 'kungfu_2026' ) ),
-	);
-	$template = array();
-	foreach ( $sections as $anchor => $section ) {
-		$template[] = array( 'core/heading', array( 'level' => 3, 'content' => $section[0], 'anchor' => $anchor ) );
-		$template[] = array( 'core/paragraph', array( 'placeholder' => $section[1] ) );
-	}
-
 	register_post_type(
 		AKW_CHARACTER,
 		array(
@@ -56,8 +42,6 @@ function kungfu_2026_register_characters() {
 			'menu_icon'     => 'dashicons-id',
 			'menu_position' => 21,
 			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'author' ),
-			'template'      => $template,
-			'template_lock' => false,
 		)
 	);
 }
@@ -112,58 +96,7 @@ function kungfu_2026_character_fact_groups() {
 	);
 }
 
-/** Keep structured facts editable alongside the existing story sections. */
-function kungfu_2026_character_meta_boxes() {
-	add_meta_box( 'akw-character-facts', __( 'Character profile & power level', 'kungfu_2026' ), 'kungfu_2026_character_facts_editor', AKW_CHARACTER, 'normal', 'high' );
-}
-add_action( 'add_meta_boxes', 'kungfu_2026_character_meta_boxes' );
-
-/** Render plain-text fields; flexible values allow unknown dates and custom ranks. */
-function kungfu_2026_character_facts_editor( $post ) {
-	wp_nonce_field( 'akw_save_character_facts', 'akw_character_facts_nonce' );
-	echo '<p>' . esc_html__( 'Include units for height and weight. Ratings can be numbers (such as 7/10), ranks, or descriptions. Leave unknown facts blank. For relationships, include the name and relationship.', 'kungfu_2026' ) . '</p>';
-	foreach ( kungfu_2026_character_fact_groups() as $group ) {
-		echo '<h3>' . esc_html( $group['title'] ) . '</h3><table class="form-table" role="presentation">';
-		foreach ( $group['fields'] as $key => $label ) {
-			$value = get_post_meta( $post->ID, '_akw_character_' . $key, true );
-			?>
-			<tr>
-				<th scope="row"><label for="akw-character-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label></th>
-				<td><input class="widefat" type="text" id="akw-character-<?php echo esc_attr( $key ); ?>" name="akw_character_facts[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>"></td>
-			</tr>
-			<?php
-		}
-		echo '</table>';
-	}
-}
-
-/** Save only known fields from an authorized character edit. */
-function kungfu_2026_save_character_facts( $post_id ) {
-	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
-		return;
-	}
-	if ( ! isset( $_POST['akw_character_facts_nonce'] ) || ! is_string( $_POST['akw_character_facts_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['akw_character_facts_nonce'] ) ), 'akw_save_character_facts' ) || ! current_user_can( 'edit_post', $post_id ) ) {
-		return;
-	}
-	if ( ! isset( $_POST['akw_character_facts'] ) || ! is_array( $_POST['akw_character_facts'] ) ) {
-		return;
-	}
-	$facts = wp_unslash( $_POST['akw_character_facts'] );
-	foreach ( kungfu_2026_character_fact_groups() as $group ) {
-		foreach ( $group['fields'] as $key => $label ) {
-			if ( ! array_key_exists( $key, $facts ) || ! is_string( $facts[ $key ] ) ) {
-				continue;
-			}
-			$value = sanitize_text_field( $facts[ $key ] );
-			if ( '' === $value ) {
-				delete_post_meta( $post_id, '_akw_character_' . $key );
-			} else {
-				update_post_meta( $post_id, '_akw_character_' . $key, $value );
-			}
-		}
-	}
-}
-add_action( 'save_post_' . AKW_CHARACTER, 'kungfu_2026_save_character_facts' );
+require_once __DIR__ . '/character-profile.php';
 
 /** Find profile tables already supplied by the character's editable content. */
 function kungfu_2026_character_content_fact_groups( $blocks ) {

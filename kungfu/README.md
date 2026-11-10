@@ -30,11 +30,43 @@ needs one of two things. The script supports both and tells you which is missing
 ### Character wiki
 
 With the Kungfu 2026 theme active, use **Characters → Add New Character** in
-WordPress admin. Each entry has a title, optional portrait (featured image),
-summary (excerpt), and an editable block outline: Overview, Appearance, Skills &
-abilities, Weapons & equipment, Personality & background, and References. Add
-images, galleries, and links to source chapters directly in those sections.
-Sections can be renamed, moved, or removed; revisions retain earlier edits.
+WordPress admin. Character pages use a form rather than requiring JSON editing:
+
+- Profile and power fields accept measurements, ranks, descriptions, and `?` for unknowns.
+- Appearance includes a portrait picker and gallery picker; an existing featured portrait is used when no form portrait is supplied.
+- Personality has traits, a description, and motivations.
+- Abilities, weapons, equipment, background, relationships, and references have repeatable
+  entries with Add, Remove, Move up, and Move down buttons.
+- **Import / Export JSON** accepts a complete profile, fills the form for review, and
+  can export, copy, or download the current values. Import does not publish or save.
+  Lists such as nicknames, traits, and affiliations are JSON arrays and appear as
+  one-entry-per-line fields in the form. Prose is plain text, with paragraph breaks.
+
+Use **Update** or **Publish** to save the form. New characters default to **Use the
+structured profile layout**. Existing pages keep their previous layout until that
+option is enabled. Their previous page content remains available in a collapsible
+editor, and disabling the option restores it. Earlier profile custom fields seed the
+new form without changing the original metadata. The structured document and layout
+choice participate in WordPress revisions. Chapters retain their existing editor.
+
+The public character template renders the structured data once, with profile and
+power tables followed by the shared biography sections. Blank facts appear as `?`.
+It does not also render the previous body, so imported profiles cannot duplicate its
+tables. Existing content-authored profile tables take precedence over automatic
+metadata tables in the legacy layout.
+
+A ready-to-import Canelo example lives in `drafts/canelo.json`; unknown facts and
+unestablished ratings use `?`. The field definitions and server validation are in
+`inc/character-profile.php`, the form is in `js/character-editor.js`, and the shared
+public view is in `template-parts/character-profile.php` inside the theme.
+
+With the local WordPress containers running, run the integration checks with:
+
+    docker compose run --rm -v "$PWD/scripts:/tmp/kungfu-tests:ro" wpcli eval-file /tmp/kungfu-tests/test-character-profile.php
+
+The checks create and delete a temporary local character, exercising validation,
+authorization, save/read behavior, legacy preservation, safe rendering, and revision
+restoration. They refuse to run against a non-local site.
 
 Published entries appear alphabetically at `/characters/`, with individual pages
 at `/characters/{slug}/`. Characters are separate from chapter posts and arc

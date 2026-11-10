@@ -15,12 +15,16 @@ while ( have_posts() ) :
 					<div class="character-entry__summary"><?php the_excerpt(); ?></div>
 				<?php endif; ?>
 			</header>
-			<?php if ( has_post_thumbnail() ) : ?>
+			<?php if ( has_post_thumbnail() && '1' !== get_post_meta( get_the_ID(), '_akw_character_structured', true ) ) : ?>
 				<figure class="character-entry__portrait"><?php the_post_thumbnail( 'large' ); ?></figure>
 			<?php endif; ?>
-			<?php kungfu_2026_the_character_facts(); ?>
-			<div class="chapter-body character-entry__body"><?php the_content(); ?></div>
-			<?php wp_link_pages(); ?>
+			<?php if ( '1' === get_post_meta( get_the_ID(), '_akw_character_structured', true ) ) : ?>
+				<?php get_template_part( 'template-parts/character-profile', null, array( 'profile' => kungfu_2026_get_character_document( get_the_ID() ) ) ); ?>
+			<?php else : ?>
+				<?php kungfu_2026_the_character_facts(); ?>
+				<div class="chapter-body character-entry__body"><?php the_content(); ?></div>
+				<?php wp_link_pages(); ?>
+			<?php endif; ?>
 			<?php edit_post_link( __( 'Edit character', 'kungfu_2026' ), '<p class="character-entry__edit">', '</p>' ); ?>
 		</article>
 	</main>

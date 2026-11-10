@@ -1,0 +1,149 @@
+{
+  "name": "Canelo",
+  "nicknames": [
+    "Peeing Man",
+    "Lord Canelo"
+  ],
+  "overview": "Canelo is a notorious gangster in Flushing City. Operating around Local Alley and SkyView Mall, he makes his living through robbery, intimidation, and protection payments. His nickname comes from his habit of urinating in public and on people he wants to humiliate.",
+  "profile": {
+    "height": "?",
+    "weight": "?",
+    "date_of_birth": "?",
+    "handsomeness": "?",
+    "related_to": "Sean — childhood friend and rival; Robinson — rival and occasional ally; Jason — superior",
+    "occupation": "Gang leader; protection racketeer",
+    "affiliation": [
+      "The Gangsters",
+      "Canelo’s gang"
+    ],
+    "base_of_operations": [
+      "Local Alley",
+      "SkyView Mall"
+    ],
+    "status": "Alive"
+  },
+  "power": {
+    "overall_rank": "C",
+    "strength": "?",
+    "agility": "?",
+    "wisdom": "?",
+    "skills": "?"
+  },
+  "appearance": {
+    "description": "Short, usually wearing a black hoodie and ripped jeans, with a cigarette hanging from his mouth. He often walks with both hands in his pockets.",
+    "portrait": "?",
+    "gallery": []
+  },
+  "personality": {
+    "traits": [
+      "Arrogant",
+      "Foul-mouthed",
+      "Aggressive",
+      "Sensitive to disrespect"
+    ],
+    "description": "Canelo intimidates weaker people but becomes cautious around overwhelmingly stronger opponents. His inconsistent personal code includes stopping a recruit from sexually assaulting RamenHood’s owner’s daughter and discouraging unnecessary killing during robberies.",
+    "motivations": [
+      "Maintaining his reputation",
+      "Controlling territory",
+      "Collecting protection payments"
+    ]
+  },
+  "abilities": [
+    {
+      "name": "Skyfall Kick",
+      "description": "A powerful descending kick performed after a running start and leap. It breaks Lee Kumkee’s guard and ribs.",
+      "limitations": "Requires room to build momentum. Stronger fighters can withstand or redirect it."
+    },
+    {
+      "name": "Street fighting",
+      "description": "Uses punches, slaps, kicks, knees, hair grabs, and opportunistic attacks.",
+      "limitations": "Repeatedly overwhelmed by the city’s stronger fighters."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "?",
+      "description": "Primarily fights unarmed; no signature weapon established."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Cigarettes",
+      "description": "Frequently seen smoking."
+    },
+    {
+      "name": "Mobile phone",
+      "description": "Checks the time during his confrontation with Lee Kumkee."
+    }
+  ],
+  "background": [
+    {
+      "title": "Childhood in Local Alley",
+      "description": "Grew up alongside Sean, sharing ambitions of becoming the neighborhood’s toughest gangsters. Their childhood graffiti remains visible from Canelo’s apartment."
+    },
+    {
+      "title": "Territorial conflicts",
+      "description": "Frequently fights Robinson for control of SkyView Mall and its protection racket. He later defends the mall against Humbleism and temporarily joins Robinson and Sean against Raymond."
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Sean",
+      "type": "Childhood friend and rival",
+      "description": "Their shared history allows occasional cooperation despite their conflicts.",
+      "url": "?"
+    },
+    {
+      "name": "Robinson",
+      "type": "Rival and occasional ally",
+      "description": "Competes with Canelo for territory. They cooperate against shared threats.",
+      "url": "?"
+    },
+    {
+      "name": "Jason",
+      "type": "Superior",
+      "description": "A senior gangster leader whom Canelo answers to.",
+      "url": "?"
+    },
+    {
+      "name": "Family",
+      "type": "?",
+      "description": "?",
+      "url": "?"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Peeing Man",
+      "url": "https://novel.369usa.com/the-peeing-man/"
+    },
+    {
+      "title": "Skyfall Kick",
+      "url": "https://novel.369usa.com/skyfall-kick/"
+    },
+    {
+      "title": "Canelo’s New Recruits",
+      "url": "https://novel.369usa.com/canelos-new-recruits/"
+    },
+    {
+      "title": "Memories of Local Alley",
+      "url": "https://novel.369usa.com/memories-of-local-alley/"
+    },
+    {
+      "title": "The Battle of SkyView",
+      "url": "https://novel.369usa.com/the-battle-of-skyview/"
+    },
+    {
+      "title": "The Grand Summit",
+      "url": "https://novel.369usa.com/the-grand-summit/"
+    },
+    {
+      "title": "Raymond vs. Gangsters",
+      "url": "https://novel.369usa.com/raymond-vs-gangsters/"
+    },
+    {
+      "title": "The Unkillable Man",
+      "url": "https://novel.369usa.com/the-unkillable-man/"
+    }
+  ]
+}
