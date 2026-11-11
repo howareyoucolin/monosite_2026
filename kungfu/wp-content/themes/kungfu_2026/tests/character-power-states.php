@@ -28,7 +28,9 @@ try {
 		ob_start(); get_template_part( 'template-parts/character-power', null, array( 'states' => $data['power'] ) ); $out = ob_get_clean();
 		$dom = new DOMDocument(); libxml_use_internal_errors( true ); $dom->loadHTML( '<?xml encoding="UTF-8">' . $out ); libxml_clear_errors(); $xp = new DOMXPath( $dom );
 		power_check( $count === $xp->query( '//tbody/tr[1]/td' )->length, 'Comparison column count is wrong.' );
-		power_check( str_contains( $out, 'Activation ' . $count ), 'State description missing.' );
+		power_check( 5 === $xp->query( '//tbody/tr' )->length && ! str_contains( $out, 'Activation ' ), 'Only five ratings belong in the power table.' );
+		ob_start(); get_template_part( 'template-parts/character-power-details', null, array( 'states' => $data['power'] ) ); $details = ob_get_clean();
+		power_check( str_contains( $details, 'Activation ' . $count ) && str_contains( $details, 'State ' . $count ), 'Body prose must retain state names and activation details.' );
 		if ( $count > 1 ) { power_check( str_contains( $out, 'role="region"' ) && str_contains( $out, 'tabindex="0"' ), 'Comparison must allow keyboard scrolling.' ); }
 	}
 	foreach ( array( '{"power":[]}', '{"power":[null]}', '{"power":[{"name":""}]}', '{"power":[{"name":"Same"},{"name":"same"}]}', '{"power":{"overall_rank":"C","unexpected":1}}', '{"power":[{"name":"A","extra":1}]}' ) as $bad ) {
@@ -44,6 +46,13 @@ try {
 	ob_start(); get_template_part( 'template-parts/character-profile', null, array( 'profile' => $data ) ); $html = ob_get_clean();
 	power_check( str_contains( $html, 'Height (cm)' ) && str_contains( $html, 'Weight (lb)' ) && ! str_contains( $html, '>178 cm<' ) && ! str_contains( $html, '>150 lb<' ), 'Measurements repeat or omit units.' );
 	power_check( ! str_contains( $html, '<script>' ) && str_contains( $html, 'Dragon-Tiger Frenzy' ), 'State content was not safely rendered.' );
+	$dom->loadHTML( '<?xml encoding="UTF-8">' . $html ); $xp = new DOMXPath( $dom );
+	power_check( 5 === $xp->query( '//div[contains(@class,"character-power")]/table/tbody/tr' )->length, 'Full profile power table must contain only ratings.' );
+	power_check( 1 === $xp->query( '//div[@class="character-profile__power-details"]/h4[text()="Gangster State"]' )->length, 'State details must be grouped in the content body.' );
+	power_check( 0 === $xp->query( '//table//*[contains(text(),"Dragon-Tiger Frenzy") or contains(text(),"Two wrenches")]' )->length, 'Narrative power details leaked into a table.' );
+	power_check( 1 === $xp->query( '//h3[@id="abilities"]/following-sibling::*[1][contains(@class,"character-profile__power-details")]' )->length, 'Power details belong under Skills & abilities.' );
+	ob_start(); get_template_part( 'template-parts/character-power-details', null, array( 'states' => $loaded['power'] ) ); $blank_details = trim( ob_get_clean() );
+	power_check( '' === $blank_details, 'An old ratings-only profile should not gain an empty prose section.' );
 	power_check( str_contains( $html, '<td>0</td>' ) && str_contains( $html, '—' ), 'Zero/unknown ratings rendered incorrectly.' );
 	$schema = kungfu_2026_mcp_character_json_schema()['properties']['power'];
 	power_check( 1 === $schema['anyOf'][0]['minItems'] && isset( $schema['anyOf'][0]['items']['properties']['signature_technique'] ), 'MCP schema does not describe power states.' );

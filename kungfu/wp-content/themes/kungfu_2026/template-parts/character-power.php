@@ -6,11 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $states = $args['states'];
 $comparison = count( $states ) > 1;
 $rows = kungfu_2026_character_power_ratings();
-foreach ( array( 'fighting_style' => 'Fighting style', 'signature_technique' => 'Signature technique', 'description' => 'Description / activation' ) as $key => $label ) {
-	if ( array_filter( array_column( $states, $key ), 'strlen' ) ) {
-		$rows[ $key ] = array( 'label' => $label );
-	}
-}
 $show_names = $comparison || 'Base State' !== $states[0]['name'];
 ?>
 <div class="character-power<?php echo $comparison ? ' character-power--comparison' : ''; ?>"<?php if ( $comparison ) : ?> role="region" aria-label="Power state comparison" tabindex="0" style="--power-state-count: <?php echo (int) count( $states ); ?>"<?php endif; ?>>

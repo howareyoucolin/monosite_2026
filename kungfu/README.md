@@ -41,6 +41,9 @@ WordPress admin. Character pages use a form rather than requiring JSON editing:
   skills, and optional fighting style, signature technique, and activation description.
   Names must be unique. Multiple states appear as comparison columns in one
   horizontally scrollable table on small screens. The last state cannot be removed.
+  Only the five ratings appear in the table. Fighting style, signature technique,
+  and description/activation appear as prose under **Skills & abilities**, grouped
+  by state when applicable. Existing JSON and form fields retain their values.
 - **Character type** is a dropdown with **Main Character** and **Side Character**.
   It is stored as `profile.character_type` in JSON and displayed in the profile table.
   Older profiles default to Main Character (including Canelo and Robinson); choose

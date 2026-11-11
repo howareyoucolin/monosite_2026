@@ -48,7 +48,16 @@ $schema  = kungfu_2026_character_schema();
 	<?php endif; ?>
 	<?php foreach ( array( 'abilities', 'weapons', 'equipment', 'background' ) as $section ) : ?>
 		<h3 id="<?php echo esc_attr( $section ); ?>"><?php echo esc_html( $schema[ $section ]['label'] ); ?></h3>
-		<?php if ( ! $profile[ $section ] ) : ?><p>?</p><?php endif; ?>
+		<?php
+		$power_details = '';
+		if ( 'abilities' === $section ) {
+			ob_start();
+			get_template_part( 'template-parts/character-power-details', null, array( 'states' => $profile['power'] ) );
+			$power_details = trim( ob_get_clean() );
+			echo $power_details; // Escaped by the template part.
+		}
+		?>
+		<?php if ( ! $profile[ $section ] && '' === $power_details ) : ?><p>?</p><?php endif; ?>
 		<?php foreach ( $profile[ $section ] as $entry ) : ?>
 			<h4><?php echo esc_html( kungfu_2026_character_fact_value( $entry['name'] ?? $entry['title'] ?? '' ) ); ?></h4>
 			<?php kungfu_2026_character_prose( $entry['description'] ); ?>
