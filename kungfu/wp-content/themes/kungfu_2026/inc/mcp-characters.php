@@ -15,10 +15,15 @@ function kungfu_2026_mcp_character_json_schema( $fields = null ) {
 			$value = array( 'type' => 'array', 'maxItems' => 100, 'items' => kungfu_2026_mcp_character_json_schema( $field['fields'] ) );
 		} elseif ( in_array( $field['type'], array( 'lines', 'gallery' ), true ) ) {
 			$value = array( 'type' => 'array', 'maxItems' => 100, 'items' => array( 'type' => 'string' ) );
+		} elseif ( 'select' === $field['type'] ) {
+			$value = array( 'type' => 'string', 'enum' => $field['options'], 'default' => $field['default'] );
 		} else {
 			$value = array( 'type' => array( 'string', 'number' ) );
 		}
 		$value['description'] = $field['label'] . ( in_array( $field['type'], array( 'url', 'image', 'gallery' ), true ) ? '; use full HTTP(S) URLs or ? for unknowns.' : '; use ? for unknown facts. Prose is plain text.' );
+		if ( 'select' === $field['type'] ) {
+			$value['description'] = $field['label'] . '; choose ' . implode( ' or ', $field['options'] ) . '.';
+		}
 		$properties[ $key ] = $value;
 	}
 	if ( isset( $properties['name'] ) ) {

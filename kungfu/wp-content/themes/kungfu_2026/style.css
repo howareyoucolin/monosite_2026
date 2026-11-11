@@ -1089,42 +1089,35 @@ html.menu-drawer-open {
 	scroll-margin-top: 2rem;
 }
 
-.character-directory__grid {
+.character-directory__groups {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 2rem;
 	margin-bottom: 2rem;
 }
 
-.character-card {
+.character-directory__group {
 	min-width: 0;
-	padding: 1.25rem;
-	border: 1px solid var(--rule);
 	overflow-wrap: anywhere;
 }
 
-.character-card__link {
-	display: block;
-}
-
-.character-card__portrait {
-	display: block;
-	width: 100%;
-	aspect-ratio: 4 / 5;
-	object-fit: contain;
-	background: var(--shade);
-}
-
-.character-card h3 {
-	margin: 0.75rem 0 0;
+.character-directory__group h3 {
+	margin: 0 0 1rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--rule);
 	font-size: 1.125rem;
 	font-weight: 600;
 }
 
-.character-card p {
-	margin-bottom: 0;
-	color: var(--ink-soft);
-	font-size: 0.9rem;
+.character-directory__names {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 1rem;
+}
+
+.character-directory__names li + li {
+	margin-top: 0.6rem;
 }
 
 /* ---- Chapter body ---- */

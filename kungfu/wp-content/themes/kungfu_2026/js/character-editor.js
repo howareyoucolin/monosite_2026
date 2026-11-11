@@ -11,9 +11,11 @@
 		const output = {};
 		for (const [key, field] of Object.entries(schema)) {
 			const list = ['repeater', 'lines', 'gallery'].includes(field.type);
-			let value = Object.prototype.hasOwnProperty.call(input, key) ? input[key] : (field.type === 'object' ? {} : (list ? [] : ''));
+			let value = Object.prototype.hasOwnProperty.call(input, key) ? input[key] : (field.default ?? (field.type === 'object' ? {} : (list ? [] : '')));
 			const label = `${path}.${key}`;
-			if (field.type === 'object') value = normalize(value, field.fields, label);
+			if (field.type === 'select') {
+				if (typeof value !== 'string' || !field.options.includes(value)) throw new Error(`${label} must be one of: ${field.options.join(', ')}.`);
+			} else if (field.type === 'object') value = normalize(value, field.fields, label);
 			else if (list) {
 				if (!Array.isArray(value) || value.length > 100) throw new Error(`${label} must be an array with at most 100 entries.`);
 				value = value.map((item, index) => field.type === 'repeater' ? normalize(item, field.fields, `${label}[${index}]`) : scalar(item, field.type === 'gallery' ? 'url' : 'text', label));
@@ -67,14 +69,17 @@
 			const id = `akw-field-${path}-${key}`;
 			const label = element('label', '', field.label); label.htmlFor = id; wrapper.append(label);
 			const multiline = ['textarea', 'lines', 'gallery'].includes(field.type);
-			const control = element(multiline ? 'textarea' : 'input', 'widefat');
+			const select = field.type === 'select';
+			const control = element(select ? 'select' : (multiline ? 'textarea' : 'input'), 'widefat');
 			control.id = id;
-			if (!multiline) control.type = 'text';
+			if (select) {
+				field.options.forEach(value => { const option = element('option', '', value); option.value = value; control.append(option); });
+			} else if (!multiline) control.type = 'text';
 			else control.rows = field.type === 'textarea' ? 4 : 3;
 			const list = ['lines', 'gallery'].includes(field.type);
 			control.value = list ? owner[key].join('\n') : owner[key];
 			control.placeholder = '?';
-			control.addEventListener('input', () => {
+			control.addEventListener(select ? 'change' : 'input', () => {
 				owner[key] = list ? control.value.split('\n').map(value => value.trim()).filter(Boolean) : control.value;
 				sync();
 			});

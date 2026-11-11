@@ -33,6 +33,10 @@ With the Kungfu 2026 theme active, use **Characters → Add New Character** in
 WordPress admin. Character pages use a form rather than requiring JSON editing:
 
 - Profile and power fields accept measurements, ranks, descriptions, and `?` for unknowns.
+- **Character type** is a dropdown with **Main Character** and **Side Character**.
+  It is stored as `profile.character_type` in JSON and displayed in the profile table.
+  Older profiles default to Main Character (including Canelo and Robinson); choose
+  Side Character for minor or unnamed figures such as RamenHood's daughter or Lazy Guy.
 - Appearance includes a portrait picker and gallery picker; an existing featured portrait is used when no form portrait is supplied.
 - Personality has traits, a description, and motivations.
 - Abilities, weapons, equipment, background, relationships, and references have repeatable
@@ -68,15 +72,20 @@ The checks create and delete a temporary local character, exercising validation,
 authorization, save/read behavior, legacy preservation, safe rendering, and revision
 restoration. They refuse to run against a non-local site.
 
-Published entries appear alphabetically at `/characters/`, with individual pages
+Published entries appear in two alphabetical, names-only groups at `/characters/`, with individual pages
 at `/characters/{slug}/`. Characters are separate from chapter posts and arc
 tags. Run `npm run seed` (or `npm run seed:local`) to add **Characters** to the
 sidebar menu. This repeatable seeder preserves existing menu links and character
 content, creates a primary menu with Home if none exists, and adds the character
 archive link without duplicating it on later runs. The native archive menu item
 uses the current site domain. There is no separate static Page to maintain: the
-directory automatically lists published characters alphabetically, with portraits,
-summaries, links to their wiki pages, and pagination.
+directory automatically lists **Main Characters** and **Side Characters**, each
+alphabetically sorted with linked names only. It loads all published entries so
+the two groups are complete, without portraits, descriptions, or pagination.
+
+Check directory grouping and visibility locally with:
+
+    docker compose run --rm wpcli eval-file wp-content/themes/kungfu_2026/tests/character-directory.php
 
 After deploying the updated theme, run `npm run seed:prod` (or
 `npm run seed -- --prod`) to seed the production menu over SSH. This reads

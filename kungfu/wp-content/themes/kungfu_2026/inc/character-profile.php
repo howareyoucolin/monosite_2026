@@ -11,6 +11,7 @@ function kungfu_2026_character_schema() {
 		'nicknames' => array( 'label' => 'Nicknames', 'type' => 'lines' ),
 		'overview' => array( 'label' => 'Overview', 'type' => 'textarea' ),
 		'profile' => array( 'label' => 'Profile', 'type' => 'object', 'fields' => array(
+			'character_type' => array( 'label' => 'Character type', 'type' => 'select', 'options' => array( 'Main Character', 'Side Character' ), 'default' => 'Main Character' ),
 			'height' => array( 'label' => 'Height', 'type' => 'text' ),
 			'weight' => array( 'label' => 'Weight', 'type' => 'text' ),
 			'date_of_birth' => array( 'label' => 'Date of birth', 'type' => 'text' ),
@@ -87,9 +88,13 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 	$result = array();
 	foreach ( $schema as $key => $field ) {
 		$type  = $field['type'];
-		$value = property_exists( $input, $key ) ? $input->$key : ( 'object' === $type ? new stdClass() : ( in_array( $type, array( 'repeater', 'lines', 'gallery' ), true ) ? array() : '' ) );
+		$value = property_exists( $input, $key ) ? $input->$key : ( $field['default'] ?? ( 'object' === $type ? new stdClass() : ( in_array( $type, array( 'repeater', 'lines', 'gallery' ), true ) ? array() : '' ) ) );
 		$label = $path . '.' . $key;
-		if ( 'object' === $type ) {
+		if ( 'select' === $type ) {
+			if ( ! is_string( $value ) || ! in_array( $value, $field['options'], true ) ) {
+				return new WP_Error( 'character_choice', $label . ' must be one of: ' . implode( ', ', $field['options'] ) . '.' );
+			}
+		} elseif ( 'object' === $type ) {
 			$value = kungfu_2026_normalize_character( $value, $field['fields'], $label );
 		} elseif ( in_array( $type, array( 'repeater', 'lines', 'gallery' ), true ) ) {
 			if ( ! is_array( $value ) || count( $value ) > 100 ) {
@@ -144,6 +149,9 @@ function kungfu_2026_get_character_document( $post_id ) {
 	$map = array( 'dob' => 'date_of_birth' );
 	foreach ( kungfu_2026_character_fact_groups()['profile']['fields'] as $key => $label ) {
 		$value = (string) get_post_meta( $post_id, '_akw_character_' . $key, true );
+		if ( 'character_type' === $key && ! in_array( $value, array( 'Main Character', 'Side Character' ), true ) ) {
+			continue;
+		}
 		if ( 'nicknames' === $key ) {
 			$data['nicknames'] = '' !== $value ? array( $value ) : array();
 		} elseif ( 'affiliation' === $key ) {

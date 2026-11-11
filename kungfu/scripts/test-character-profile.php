@@ -16,6 +16,10 @@ try {
 	$older_profile = json_decode( '{"name":"Character QA","overview":"Keep this overview.","profile":{"height":"175 cm","related_to":"Old summary"},"relationships":[{"name":"Sean","type":"Friend","description":"Keep this relationship."}]}' );
 	update_post_meta( $id, '_akw_character_document', wp_slash( wp_json_encode( $older_profile ) ) );
 	$loaded = kungfu_2026_get_character_document( $id );
+	character_check( 'Main Character' === $loaded['profile']['character_type'], 'Older named profiles should default to Main Character.' );
+	$side = kungfu_2026_normalize_character( json_decode( '{"profile":{"character_type":"Side Character"}}' ) );
+	character_check( 'Side Character' === $side['profile']['character_type'], 'Side Character selection must survive import.' );
+	character_check( is_wp_error( kungfu_2026_normalize_character( json_decode( '{"profile":{"character_type":"Hero"}}' ) ) ), 'Invalid character types must be rejected.' );
 	character_check( ! isset( $schema['profile']['fields']['related_to'] ) && ! array_key_exists( 'related_to', $loaded['profile'] ), 'Retired summary should not appear in the form or normalized JSON.' );
 	character_check( 'Keep this overview.' === $loaded['overview'] && '175 cm' === $loaded['profile']['height'] && 'Keep this relationship.' === $loaded['relationships'][0]['description'], 'Older profiles must retain their data and detailed relationships.' );
 	delete_post_meta( $id, '_akw_character_document' );

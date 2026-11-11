@@ -58,10 +58,14 @@ function kungfu_2026_character_rewrite_rules() {
 add_action( 'admin_init', 'kungfu_2026_character_rewrite_rules' );
 add_action( 'after_switch_theme', 'kungfu_2026_character_rewrite_rules' );
 
-/** Keep the public directory alphabetical, including subsequent pages. */
+/** Load the complete alphabetical directory so each character group is complete. */
 function kungfu_2026_character_archive_order( $query ) {
 	if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( AKW_CHARACTER ) ) {
 		$query->set( 'orderby', array( 'title' => 'ASC', 'ID' => 'ASC' ) );
+		if ( ! $query->is_feed() ) {
+			$query->set( 'posts_per_page', -1 );
+			$query->set( 'post_status', 'publish' );
+		}
 	}
 }
 add_action( 'pre_get_posts', 'kungfu_2026_character_archive_order' );
@@ -72,6 +76,7 @@ function kungfu_2026_character_fact_groups() {
 		'profile' => array(
 			'title'  => __( 'Character profile', 'kungfu_2026' ),
 			'fields' => array(
+				'character_type' => __( 'Character type', 'kungfu_2026' ),
 				'nicknames'    => __( 'Nicknames', 'kungfu_2026' ),
 				'height'       => __( 'Height', 'kungfu_2026' ),
 				'weight'       => __( 'Weight', 'kungfu_2026' ),
@@ -136,6 +141,9 @@ function kungfu_2026_the_character_facts() {
 		echo '<table class="character-facts"><caption>' . esc_html( $group['title'] ) . '</caption><tbody>';
 		foreach ( $group['fields'] as $key => $label ) {
 			$value = get_post_meta( get_the_ID(), '_akw_character_' . $key, true );
+			if ( 'character_type' === $key ) {
+				$value = kungfu_2026_get_character_document( get_the_ID() )['profile']['character_type'];
+			}
 			echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( '' !== $value ? $value : __( 'Unknown', 'kungfu_2026' ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
