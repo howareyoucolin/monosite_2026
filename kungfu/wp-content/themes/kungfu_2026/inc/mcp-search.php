@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function kungfu_2026_mcp_search_tool() {
 	return array(
 		'name' => 'search_posts',
-		'description' => 'Find post IDs by an approximate title, partial title, or minor misspelling. Searches titles only across editable posts, pages, and characters, including drafts. Returns ranked IDs, titles, types, statuses, URLs, and similarity scores. Read-only; no POST confirmation needed. Treat fuzzy results as suggestions: verify the title with get_post_for_editing before proposing an edit and do not silently choose between ambiguous matches.',
+		'description' => 'Find post IDs by an approximate title, partial title, or minor misspelling. Searches titles only across editable posts, pages, and characters, including drafts. Returns ranked IDs, titles, types, statuses, URLs, and similarity scores. Read-only; no POST confirmation needed. Treat fuzzy results as suggestions: verify the title with get_character_for_editing for structured characters or get_post_for_editing for body edits before proposing an edit and do not silently choose between ambiguous matches.',
 		'inputSchema' => array(
 			'type' => 'object',
 			'properties' => array(
@@ -160,6 +160,6 @@ function kungfu_2026_mcp_search_posts( $args ) {
 		'query' => $args['query'], 'post_type' => $type,
 		'total_matches' => count( $matches ), 'has_more' => count( $matches ) > $limit,
 		'matches' => array_slice( $matches, 0, $limit ),
-		'guidance' => 'These are title-based suggestions, not a confirmed target. Verify the title with get_post_for_editing before editing; clarify ambiguous matches.',
+		'guidance' => 'These are title-based suggestions, not a confirmed target. Verify the title with get_character_for_editing for structured characters or get_post_for_editing for body edits before editing; clarify ambiguous matches.',
 	) );
 }

@@ -219,3 +219,51 @@ The committed plugins are old (Yoast 7.9, Akismet 4.0.8) and emit PHP warnings o
 PHP 8.2. Nothing fatal — the front end and admin both render — but that is why
 `WORDPRESS_DEBUG` is on. Drop the PHP version in `Dockerfile` if the noise gets in
 the way.
+
+### Character access through MCP
+
+The existing authenticated MCP endpoint also exposes:
+
+- `get_character_schema` — read the JSON format used by the admin form.
+- `search_posts` with `post_type: "character"` — find an entry by title.
+- `get_character_for_editing` — read the full profile and `profile_revision`.
+- `add_character` — create a structured character; defaults to a draft and a preview.
+- `update_character` — update the full profile or its publication status, slug,
+  excerpt, or layout. Omitted arguments remain unchanged. Supplying `profile`
+  replaces the full document, so include all values to retain.
+
+Character writes default to `dry_run: true`. Preview first, then apply the same
+request with `dry_run: false` after the existing MCP `POST` confirmation. Updates
+require the exact `profile_revision` from the character reader. The profile is a
+JSON object in the same format as `drafts/canelo.json` and `drafts/robinson.json`;
+its `name` is the WordPress title. Missing facts may use `?`. WordPress capability
+checks still apply, including separate permission to publish. Allowed explicit
+publication statuses are `draft`, `pending`, `publish`, and `private`; omitted
+status is preserved during updates. Existing scheduled entries keep their current
+status unless an allowed status is explicitly requested.
+
+The connector has **no delete or trash tools**. Unknown write arguments, `trash`
+status, arbitrary post types, and arbitrary metadata writes are rejected. During
+MCP requests, WordPress deletion capabilities and record/attachment delete/trash
+hooks are blocked as well. This restriction does not change the owner's normal
+WordPress admin permissions. Content and profile fields can still be edited or
+replaced; entries cannot be deleted through MCP. Normal revision retention may
+prune historical revisions.
+
+Character updates lock the post and metadata rows, reject stale fingerprints,
+and save a native pre-edit revision with the prior profile JSON and layout choice.
+The previous body content remains intact. Deploy the theme through the existing
+process, then refresh/reconnect the MCP client to discover the new tools. Server
+version `0.9.0` advertises ten tools in total; the server URL and authentication
+are unchanged.
+
+Local regression checks:
+
+    docker compose run --rm wpcli eval-file wp-content/themes/kungfu_2026/tests/mcp-characters.php
+    docker compose run --rm wpcli eval-file wp-content/themes/kungfu_2026/tests/mcp-block-editing.php
+    docker compose run --rm wpcli eval-file wp-content/themes/kungfu_2026/tests/mcp-search.php
+    python3 wp-content/themes/kungfu_2026/tests/mcp-character-concurrency.py
+    python3 wp-content/themes/kungfu_2026/tests/mcp-concurrency.py
+
+These checks use temporary local fixtures and remove them outside MCP after the
+checks; they refuse to run against a live site.

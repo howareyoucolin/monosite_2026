@@ -4,6 +4,8 @@
 	function normalize(input, schema, path = 'profile') {
 		if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error(`${path} must be a JSON object.`);
 		for (const key of Object.keys(input)) {
+			// Accept older imports while retiring the duplicate relationship summary.
+			if (path === 'profile.profile' && key === 'related_to') continue;
 			if (!Object.prototype.hasOwnProperty.call(schema, key)) throw new Error(`Unknown field: ${path}.${key}`);
 		}
 		const output = {};

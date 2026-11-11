@@ -15,7 +15,6 @@ function kungfu_2026_character_schema() {
 			'weight' => array( 'label' => 'Weight', 'type' => 'text' ),
 			'date_of_birth' => array( 'label' => 'Date of birth', 'type' => 'text' ),
 			'handsomeness' => array( 'label' => 'Handsomeness', 'type' => 'text' ),
-			'related_to' => array( 'label' => 'Related to', 'type' => 'text' ),
 			'occupation' => array( 'label' => 'Occupation', 'type' => 'text' ),
 			'affiliation' => array( 'label' => 'Affiliation', 'type' => 'lines' ),
 			'base_of_operations' => array( 'label' => 'Base of operations', 'type' => 'lines' ),
@@ -73,6 +72,12 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 	$schema = null === $schema ? kungfu_2026_character_schema() : $schema;
 	if ( ! is_object( $input ) ) {
 		return new WP_Error( 'character_shape', $path . ' must be a JSON object.' );
+	}
+	// Older saved profiles/imports may include the retired summary field.
+	// Ignore it without invalidating the rest of the character document.
+	if ( 'profile.profile' === $path && property_exists( $input, 'related_to' ) ) {
+		$input = clone $input;
+		unset( $input->related_to );
 	}
 	foreach ( get_object_vars( $input ) as $key => $value ) {
 		if ( ! array_key_exists( $key, $schema ) ) {

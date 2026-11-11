@@ -13,6 +13,12 @@ wp_set_current_user( $admins[0]->ID );
 $id = wp_insert_post( array( 'post_type' => 'character', 'post_title' => 'Character QA', 'post_status' => 'draft', 'post_content' => '<p>Preserved legacy biography.</p>' ) );
 try {
 	$schema = kungfu_2026_character_schema();
+	$older_profile = json_decode( '{"name":"Character QA","overview":"Keep this overview.","profile":{"height":"175 cm","related_to":"Old summary"},"relationships":[{"name":"Sean","type":"Friend","description":"Keep this relationship."}]}' );
+	update_post_meta( $id, '_akw_character_document', wp_slash( wp_json_encode( $older_profile ) ) );
+	$loaded = kungfu_2026_get_character_document( $id );
+	character_check( ! isset( $schema['profile']['fields']['related_to'] ) && ! array_key_exists( 'related_to', $loaded['profile'] ), 'Retired summary should not appear in the form or normalized JSON.' );
+	character_check( 'Keep this overview.' === $loaded['overview'] && '175 cm' === $loaded['profile']['height'] && 'Keep this relationship.' === $loaded['relationships'][0]['description'], 'Older profiles must retain their data and detailed relationships.' );
+	delete_post_meta( $id, '_akw_character_document' );
 	$data = kungfu_2026_normalize_character( json_decode( '{"name":"Character QA","power":{"strength":0},"weapons":[{"name":"Sword","description":"A blade."}]}' ) );
 	character_check( is_array( $data ) && '0' === $data['power']['strength'], 'Numeric zero must survive normalization.' );
 	character_check( isset( $data['appearance']['gallery'] ) && array() === $data['appearance']['gallery'], 'Missing fields need complete defaults.' );

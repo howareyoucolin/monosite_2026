@@ -43,7 +43,7 @@ try {
 	$request->set_header( 'Content-Type', 'application/json' );
 	$request->set_body( wp_json_encode( array( 'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize' ) ) );
 	$initialization = rest_do_request( $request )->get_data()['result'];
-	check_mcp( '0.8.0' === $initialization['serverInfo']['version'], 'confirmation policy version advertised' );
+	check_mcp( '0.9.0' === $initialization['serverInfo']['version'], 'confirmation policy version advertised' );
 	check_mcp( false !== strpos( $initialization['instructions'], 'Reply POST to apply these changes.' ), 'initialize advertises POST confirmation' );
 	foreach ( kungfu_2026_mcp_tools() as $tool ) {
 		if ( in_array( $tool['name'], array( 'add_post', 'update_post', 'insert_content', 'update_content_block' ), true ) ) {
@@ -236,9 +236,9 @@ try {
 		$request->set_body( wp_json_encode( array( 'jsonrpc' => '2.0', 'id' => 2, 'method' => $method ) ) );
 		$discovery[$method] = rest_do_request( $request )->get_data()['result'];
 	}
-	check_mcp( '0.8.0' === $discovery['initialize']['serverInfo']['version'], 'initialize advertises updated version' );
+	check_mcp( '0.9.0' === $discovery['initialize']['serverInfo']['version'], 'initialize advertises updated version' );
 	$names = array_column( $discovery['tools/list']['tools'], 'name' );
-	check_mcp( count( $names ) === 6 && count( array_unique( $names ) ) === 6 && in_array( 'insert_content', $names, true ), 'exactly six registered tools without duplicates' );
+	check_mcp( count( $names ) === 10 && count( array_unique( $names ) ) === 10 && in_array( 'insert_content', $names, true ), 'exactly ten registered tools without duplicates' );
 	WP_CLI::success( "$checks checks passed; requested insertion validated on local drafts. No live posts were modified." );
 } finally {
 	wp_set_current_user( $user[0]->ID );

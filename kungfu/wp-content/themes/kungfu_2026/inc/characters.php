@@ -77,7 +77,6 @@ function kungfu_2026_character_fact_groups() {
 				'weight'       => __( 'Weight', 'kungfu_2026' ),
 				'dob'          => __( 'Date of birth', 'kungfu_2026' ),
 				'handsomeness' => __( 'Handsomeness', 'kungfu_2026' ),
-				'related_to'   => __( 'Related to', 'kungfu_2026' ),
 				'affiliation'  => __( 'Affiliation', 'kungfu_2026' ),
 				'occupation'   => __( 'Occupation', 'kungfu_2026' ),
 				'status'       => __( 'Status', 'kungfu_2026' ),
