@@ -33,6 +33,14 @@ With the Kungfu 2026 theme active, use **Characters → Add New Character** in
 WordPress admin. Character pages use a form rather than requiring JSON editing:
 
 - Profile and power fields accept measurements, ranks, descriptions, and `?` for unknowns.
+- Enter height and weight as numbers only; labels show **Height (cm)** and
+  **Weight (lb)** in admin and on the page. Older matching unit suffixes are
+  stripped when loading/importing, without converting between units.
+- **Power states** supports 1–100 named states with Add, Remove, Move up, and
+  Move down controls. Each state has its own rank, strength, agility, wisdom,
+  skills, and optional fighting style, signature technique, and activation description.
+  Names must be unique. Multiple states appear as comparison columns in one
+  horizontally scrollable table on small screens. The last state cannot be removed.
 - **Character type** is a dropdown with **Main Character** and **Side Character**.
   It is stored as `profile.character_type` in JSON and displayed in the profile table.
   Older profiles default to Main Character (including Canelo and Robinson); choose
@@ -54,7 +62,7 @@ new form without changing the original metadata. The structured document and lay
 choice participate in WordPress revisions. Chapters retain their existing editor.
 
 The public character template renders the structured data once, with profile and
-power tables followed by the shared biography sections. Blank facts appear as `?`.
+power tables followed by the shared biography sections. Missing power ratings appear as `—`.
 It does not also render the previous body, so imported profiles cannot duplicate its
 tables. Existing content-authored profile tables take precedence over automatic
 metadata tables in the legacy layout.
@@ -64,9 +72,25 @@ unestablished ratings use `?`. The field definitions and server validation are i
 `inc/character-profile.php`, the form is in `js/character-editor.js`, and the shared
 public view is in `template-parts/character-profile.php` inside the theme.
 
+Power data now uses a list, for example:
+
+```json
+"power": [
+  {"name": "Local Hero State", "strength": "—", "fighting_style": "Unarmed"},
+  {"name": "Gangster State", "strength": "—", "fighting_style": "Two wrenches"}
+]
+```
+
+Old imports with a single flat `power` object still work: their five ratings become
+one **Base State**. Reading a legacy profile does not rewrite its stored document;
+the next form export or save uses the list format. Include every state when replacing
+a full profile through MCP. `drafts/sean-power-states.json` contains a complete Sean
+import with two named states and his updated measurements.
+
 With the local WordPress containers running, run the integration checks with:
 
     docker compose run --rm -v "$PWD/scripts:/tmp/kungfu-tests:ro" wpcli eval-file /tmp/kungfu-tests/test-character-profile.php
+    docker compose run --rm wpcli eval-file wp-content/themes/kungfu_2026/tests/character-power-states.php
 
 The checks create and delete a temporary local character, exercising validation,
 authorization, save/read behavior, legacy preservation, safe rendering, and revision

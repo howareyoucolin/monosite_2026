@@ -3,6 +3,11 @@
 	'use strict';
 	function normalize(input, schema, path = 'profile') {
 		if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error(`${path} must be a JSON object.`);
+		if (path === 'profile' && schema.power && input.power && typeof input.power === 'object' && !Array.isArray(input.power)) {
+			const ratings = ['overall_rank', 'strength', 'agility', 'wisdom', 'skills'];
+			if (Object.keys(input.power).some(key => !ratings.includes(key))) throw new Error('power must be an array of named states, or the legacy rating object.');
+			input = { ...input, power: [{ name: 'Base State', ...input.power }] };
+		}
 		for (const key of Object.keys(input)) {
 			// Accept older imports while retiring the duplicate relationship summary.
 			if (path === 'profile.profile' && key === 'related_to') continue;
@@ -17,9 +22,19 @@
 				if (typeof value !== 'string' || !field.options.includes(value)) throw new Error(`${label} must be one of: ${field.options.join(', ')}.`);
 			} else if (field.type === 'object') value = normalize(value, field.fields, label);
 			else if (list) {
-				if (!Array.isArray(value) || value.length > 100) throw new Error(`${label} must be an array with at most 100 entries.`);
+				if (!Array.isArray(value) || value.length > 100 || value.length < (field.min_items || 0)) throw new Error(`${label} must be an array with ${field.min_items || 0} to 100 entries.`);
 				value = value.map((item, index) => field.type === 'repeater' ? normalize(item, field.fields, `${label}[${index}]`) : scalar(item, field.type === 'gallery' ? 'url' : 'text', label));
-			} else value = scalar(value, field.type, label);
+				if (path === 'profile' && key === 'power') {
+					const names = value.map(state => state.name.trim().toLowerCase());
+					if (names.some(name => !name) || new Set(names).size !== names.length) throw new Error('Each power state needs a nonempty, unique name.');
+				}
+			} else {
+				value = scalar(value, field.type, label);
+				if (field.unit) {
+					const match = value.match(field.unit === 'cm' ? /^([0-9]+(?:\.[0-9]+)?)\s*cm$/i : /^([0-9]+(?:\.[0-9]+)?)\s*lbs?$/i);
+					if (match) value = match[1];
+				}
+			}
 			output[key] = value;
 		}
 		return output;
@@ -72,6 +87,7 @@
 			const select = field.type === 'select';
 			const control = element(select ? 'select' : (multiline ? 'textarea' : 'input'), 'widefat');
 			control.id = id;
+			if (field.inputmode) control.setAttribute('inputmode', field.inputmode);
 			if (select) {
 				field.options.forEach(value => { const option = element('option', '', value); option.value = value; control.append(option); });
 			} else if (!multiline) control.type = 'text';
@@ -84,6 +100,7 @@
 				sync();
 			});
 			wrapper.append(control);
+			if (field.unit) wrapper.append(element('span', 'description', 'Enter the number only.'));
 			if (list) {
 				const hint = element('span', 'description', field.type === 'gallery' ? 'One image URL per line.' : 'One entry per line.');
 				hint.id = `${id}-hint`; control.setAttribute('aria-describedby', hint.id); wrapper.append(hint);
@@ -132,15 +149,25 @@
 						if (!data[key].length) body.append(element('p', 'description', 'No entries yet.'));
 						data[key].forEach((entry, index) => {
 							const row = element('fieldset', 'akw-character-row');
-							row.append(element('legend', '', `${field.label} — entry ${index + 1}`));
+							row.append(element('legend', '', `${field.entry_label || field.label} ${index + 1}`));
 							for (const [subkey, subfield] of Object.entries(field.fields)) row.append(renderField(subkey, subfield, entry, `${key}-${index}`));
 							const actions = element('div', 'akw-character-actions');
 							const up = button('Move up', () => { [data[key][index - 1], data[key][index]] = [data[key][index], data[key][index - 1]]; renderRows(index - 1); sync(); }); up.disabled = index === 0;
 							const down = button('Move down', () => { [data[key][index + 1], data[key][index]] = [data[key][index], data[key][index + 1]]; renderRows(index + 1); sync(); }); down.disabled = index === data[key].length - 1;
-							actions.append(up, down, button('Remove entry', () => { data[key].splice(index, 1); renderRows(Math.min(index, data[key].length - 1)); sync(); }));
+							const remove = button(field.remove_label || 'Remove entry', () => { data[key].splice(index, 1); renderRows(Math.min(index, data[key].length - 1)); sync(); });
+							remove.disabled = data[key].length <= (field.min_items || 0);
+							actions.append(up, down, remove);
 							row.append(actions); body.append(row);
 						});
-						const add = button(`Add ${field.label.toLowerCase()} entry`, () => { data[key].push(normalize({}, field.fields)); renderRows(data[key].length - 1); sync(); });
+						const add = button(field.add_label || `Add ${field.label.toLowerCase()} entry`, () => {
+							const entry = normalize({}, field.fields);
+							if (key === 'power') {
+								let number = data[key].length + 1;
+								while (data[key].some(state => state.name.toLowerCase() === `state ${number}`)) number++;
+								entry.name = `State ${number}`;
+							}
+							data[key].push(entry); renderRows(data[key].length - 1); sync();
+						});
 						add.disabled = data[key].length >= 100; body.append(add);
 						if (focusIndex !== undefined) {
 							const rows = body.querySelectorAll('fieldset');

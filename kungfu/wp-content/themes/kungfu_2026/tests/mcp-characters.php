@@ -54,7 +54,7 @@ try {
 	$id = $created['character_id']; $ids[] = $id;
 	$first = character_mcp_read( $id );
 	character_mcp_check( 'character' === get_post_type( $id ) && 'draft' === $first['status'] && $first['structured_layout'], 'Character creation used wrong type/status/layout.' );
-	character_mcp_check( '0' === $first['profile']['power']['strength'] && $first['profile']['overview'] === $profile->overview, 'Zero/quotes/backslash changed.' );
+	character_mcp_check( '0' === $first['profile']['power'][0]['strength'] && $first['profile']['overview'] === $profile->overview, 'Zero/quotes/backslash changed.' );
 	character_mcp_error( 'add_character', array_merge( $args, array( 'dry_run' => false ) ), 'Duplicate slug should not create a second entry.' );
 	$doc = json_decode( wp_json_encode( $first['profile'] ) );
 	$doc->name = 'Updated Character QA'; $doc->profile->weight = '?';
@@ -77,7 +77,9 @@ try {
 	update_post_meta( $id, '_akw_character_structured', '0' );
 	character_mcp_error( 'update_character', array( 'character_id' => $id, 'profile_revision' => $token, 'excerpt' => 'Stale', 'dry_run' => false ), 'Layout-only change was not detected.' );
 	$body_token = kungfu_2026_mcp_edit_revision( get_post( $id ) );
-	update_post_meta( $id, '_akw_character_document', wp_slash( str_replace( '175 cm', '176 cm', $raw ) ) );
+	$changed_profile = json_decode( $raw );
+	$changed_profile->profile->height = '176';
+	update_post_meta( $id, '_akw_character_document', wp_slash( wp_json_encode( $changed_profile ) ) );
 	character_mcp_error( 'update_post', array( 'post_id' => $id, 'content_revision' => $body_token, 'title' => 'Stale generic update', 'dry_run' => false ), 'Generic body tools ignored profile changes.' );
 	$fresh = character_mcp_read( $id );
 	character_mcp_ok( character_mcp_call( 'update_character', array( 'character_id' => $id, 'profile_revision' => $fresh['profile_revision'], 'status' => 'publish', 'dry_run' => false ) ) );

@@ -78,8 +78,8 @@ function kungfu_2026_character_fact_groups() {
 			'fields' => array(
 				'character_type' => __( 'Character type', 'kungfu_2026' ),
 				'nicknames'    => __( 'Nicknames', 'kungfu_2026' ),
-				'height'       => __( 'Height', 'kungfu_2026' ),
-				'weight'       => __( 'Weight', 'kungfu_2026' ),
+				'height'       => __( 'Height (cm)', 'kungfu_2026' ),
+				'weight'       => __( 'Weight (lb)', 'kungfu_2026' ),
 				'dob'          => __( 'Date of birth', 'kungfu_2026' ),
 				'handsomeness' => __( 'Handsomeness', 'kungfu_2026' ),
 				'affiliation'  => __( 'Affiliation', 'kungfu_2026' ),
@@ -141,6 +141,9 @@ function kungfu_2026_the_character_facts() {
 		echo '<table class="character-facts"><caption>' . esc_html( $group['title'] ) . '</caption><tbody>';
 		foreach ( $group['fields'] as $key => $label ) {
 			$value = get_post_meta( get_the_ID(), '_akw_character_' . $key, true );
+			if ( in_array( $key, array( 'height', 'weight' ), true ) ) {
+				$value = kungfu_2026_character_measurement( $value, 'height' === $key ? 'cm' : 'lb' );
+			}
 			if ( 'character_type' === $key ) {
 				$value = kungfu_2026_get_character_document( get_the_ID() )['profile']['character_type'];
 			}

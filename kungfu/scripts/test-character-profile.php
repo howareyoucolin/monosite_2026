@@ -21,10 +21,10 @@ try {
 	character_check( 'Side Character' === $side['profile']['character_type'], 'Side Character selection must survive import.' );
 	character_check( is_wp_error( kungfu_2026_normalize_character( json_decode( '{"profile":{"character_type":"Hero"}}' ) ) ), 'Invalid character types must be rejected.' );
 	character_check( ! isset( $schema['profile']['fields']['related_to'] ) && ! array_key_exists( 'related_to', $loaded['profile'] ), 'Retired summary should not appear in the form or normalized JSON.' );
-	character_check( 'Keep this overview.' === $loaded['overview'] && '175 cm' === $loaded['profile']['height'] && 'Keep this relationship.' === $loaded['relationships'][0]['description'], 'Older profiles must retain their data and detailed relationships.' );
+	character_check( 'Keep this overview.' === $loaded['overview'] && '175' === $loaded['profile']['height'] && 'Keep this relationship.' === $loaded['relationships'][0]['description'], 'Older profiles must retain their data and detailed relationships.' );
 	delete_post_meta( $id, '_akw_character_document' );
 	$data = kungfu_2026_normalize_character( json_decode( '{"name":"Character QA","power":{"strength":0},"weapons":[{"name":"Sword","description":"A blade."}]}' ) );
-	character_check( is_array( $data ) && '0' === $data['power']['strength'], 'Numeric zero must survive normalization.' );
+	character_check( is_array( $data ) && '0' === $data['power'][0]['strength'], 'Numeric zero must survive normalization.' );
 	character_check( isset( $data['appearance']['gallery'] ) && array() === $data['appearance']['gallery'], 'Missing fields need complete defaults.' );
 	foreach ( array( '[]', '{"power":null}', '{"power":[]}', '{"weapons":{}}', '{"weapons":["bad"]}', '{"extra":1}', '{"profile":{"height":true}}', '{"appearance":{"portrait":"javascript:alert(1)"}}', '{"references":[{"url":"https://user:pass@example.com/"}]}' ) as $bad ) {
 		character_check( is_wp_error( kungfu_2026_normalize_character( json_decode( $bad ) ) ), 'Invalid shape or URL accepted: ' . $bad );
@@ -78,7 +78,7 @@ try {
 	character_check( $first === get_post_meta( $id, '_akw_character_document', true ), 'Restoring revision did not restore profile.' );
 	update_post_meta( $id, '_akw_character_document', '' );
 	update_post_meta( $id, '_akw_character_height', '170 cm' );
-	character_check( '170 cm' === kungfu_2026_get_character_document( $id )['profile']['height'], 'Legacy metadata was not loaded into form.' );
+	character_check( '170' === kungfu_2026_get_character_document( $id )['profile']['height'], 'Legacy metadata was not loaded into form.' );
 	character_check( ! apply_filters( 'use_block_editor_for_post_type', true, 'character' ), 'Character form is not using classic editor.' );
 	character_check( apply_filters( 'use_block_editor_for_post_type', true, 'post' ), 'Chapter editor changed.' );
 	WP_CLI::success( 'Character profiles: shape/URL validation, zero scores, authorization, persistence, legacy preservation, rendering, escaping, and revision restore.' );

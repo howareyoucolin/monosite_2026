@@ -1717,3 +1717,39 @@ html.menu-drawer-open {
 .character-profile__relationships p:last-child {
 	margin-bottom: 0;
 }
+
+/* Multiple power states stay comparable without widening the page on mobile. */
+.character-power {
+	min-width: 0;
+}
+.character-entry__facts--multiple {
+	grid-template-columns: 1fr;
+}
+.character-power--comparison {
+	grid-column: 1 / -1;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+}
+.character-power--comparison table {
+	min-width: calc(9rem + var(--power-state-count) * 11rem);
+}
+.character-power--comparison th {
+	width: auto;
+}
+.character-power--comparison th:first-child {
+	width: 9rem;
+}
+.character-power thead th {
+	font-weight: 600;
+}
+.character-power--comparison thead th:first-child,
+.character-power--comparison th[scope="row"] {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: var(--paper);
+}
+.character-power--comparison:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}

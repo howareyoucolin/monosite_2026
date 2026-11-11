@@ -4,6 +4,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** The same attributes are compared across every named power state. */
+function kungfu_2026_character_power_ratings() {
+	return array(
+		'overall_rank' => array( 'label' => 'Overall rank', 'type' => 'text' ),
+		'strength' => array( 'label' => 'Strength', 'type' => 'text' ),
+		'agility' => array( 'label' => 'Agility', 'type' => 'text' ),
+		'wisdom' => array( 'label' => 'Wisdom', 'type' => 'text' ),
+		'skills' => array( 'label' => 'Skills', 'type' => 'text' ),
+	);
+}
+
 /** Field types also describe the JSON shape: lines/gallery are string arrays. */
 function kungfu_2026_character_schema() {
 	return array(
@@ -12,8 +23,8 @@ function kungfu_2026_character_schema() {
 		'overview' => array( 'label' => 'Overview', 'type' => 'textarea' ),
 		'profile' => array( 'label' => 'Profile', 'type' => 'object', 'fields' => array(
 			'character_type' => array( 'label' => 'Character type', 'type' => 'select', 'options' => array( 'Main Character', 'Side Character' ), 'default' => 'Main Character' ),
-			'height' => array( 'label' => 'Height', 'type' => 'text' ),
-			'weight' => array( 'label' => 'Weight', 'type' => 'text' ),
+			'height' => array( 'label' => 'Height (cm)', 'type' => 'text', 'inputmode' => 'decimal', 'unit' => 'cm' ),
+			'weight' => array( 'label' => 'Weight (lb)', 'type' => 'text', 'inputmode' => 'decimal', 'unit' => 'lb' ),
 			'date_of_birth' => array( 'label' => 'Date of birth', 'type' => 'text' ),
 			'handsomeness' => array( 'label' => 'Handsomeness', 'type' => 'text' ),
 			'occupation' => array( 'label' => 'Occupation', 'type' => 'text' ),
@@ -21,13 +32,20 @@ function kungfu_2026_character_schema() {
 			'base_of_operations' => array( 'label' => 'Base of operations', 'type' => 'lines' ),
 			'status' => array( 'label' => 'Status', 'type' => 'text' ),
 		) ),
-		'power' => array( 'label' => 'Power level', 'type' => 'object', 'fields' => array(
-			'overall_rank' => array( 'label' => 'Overall rank', 'type' => 'text' ),
-			'strength' => array( 'label' => 'Strength', 'type' => 'text' ),
-			'agility' => array( 'label' => 'Agility', 'type' => 'text' ),
-			'wisdom' => array( 'label' => 'Wisdom', 'type' => 'text' ),
-			'skills' => array( 'label' => 'Skills', 'type' => 'text' ),
-		) ),
+		'power' => array(
+			'label' => 'Power states', 'type' => 'repeater', 'min_items' => 1,
+			'default' => array( (object) array( 'name' => 'Base State' ) ),
+			'add_label' => 'Add power state', 'remove_label' => 'Remove state', 'entry_label' => 'Power state',
+			'fields' => array_merge(
+				array( 'name' => array( 'label' => 'State name', 'type' => 'text', 'default' => 'Base State' ) ),
+				kungfu_2026_character_power_ratings(),
+				array(
+					'fighting_style' => array( 'label' => 'Fighting style', 'type' => 'text' ),
+					'signature_technique' => array( 'label' => 'Signature technique', 'type' => 'text' ),
+					'description' => array( 'label' => 'Description / activation', 'type' => 'textarea' ),
+				)
+			),
+		),
 		'appearance' => array( 'label' => 'Appearance', 'type' => 'object', 'fields' => array(
 			'description' => array( 'label' => 'Description', 'type' => 'textarea' ),
 			'portrait' => array( 'label' => 'Portrait', 'type' => 'image' ),
@@ -74,6 +92,15 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 	if ( ! is_object( $input ) ) {
 		return new WP_Error( 'character_shape', $path . ' must be a JSON object.' );
 	}
+	// Upgrade the old single-rating object in memory, preserving every rating.
+	if ( 'profile' === $path && isset( $schema['power'] ) && isset( $input->power ) && is_object( $input->power ) ) {
+		$input = clone $input;
+		$legacy = get_object_vars( $input->power );
+		if ( array_diff( array_keys( $legacy ), array_keys( kungfu_2026_character_power_ratings() ) ) ) {
+			return new WP_Error( 'character_power', 'power must be an array of named states, or the legacy rating object.' );
+		}
+		$input->power = array( (object) array_merge( array( 'name' => 'Base State' ), $legacy ) );
+	}
 	// Older saved profiles/imports may include the retired summary field.
 	// Ignore it without invalidating the rest of the character document.
 	if ( 'profile.profile' === $path && property_exists( $input, 'related_to' ) ) {
@@ -97,8 +124,8 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 		} elseif ( 'object' === $type ) {
 			$value = kungfu_2026_normalize_character( $value, $field['fields'], $label );
 		} elseif ( in_array( $type, array( 'repeater', 'lines', 'gallery' ), true ) ) {
-			if ( ! is_array( $value ) || count( $value ) > 100 ) {
-				return new WP_Error( 'character_list', $label . ' must be an array with at most 100 entries.' );
+			if ( ! is_array( $value ) || count( $value ) > 100 || count( $value ) < ( $field['min_items'] ?? 0 ) ) {
+				return new WP_Error( 'character_list', $label . ' must be an array with ' . ( $field['min_items'] ?? 0 ) . ' to 100 entries.' );
 			}
 			foreach ( $value as $index => $entry ) {
 				if ( 'repeater' === $type ) {
@@ -111,8 +138,21 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 				}
 				$value[ $index ] = $entry;
 			}
+			if ( 'profile' === $path && 'power' === $key ) {
+				$names = array();
+				foreach ( $value as $state ) {
+					$name = strtolower( trim( $state['name'] ) );
+					if ( '' === $name || in_array( $name, $names, true ) ) {
+						return new WP_Error( 'character_state_name', 'Each power state needs a nonempty, unique name.' );
+					}
+					$names[] = $name;
+				}
+			}
 		} else {
 			$value = kungfu_2026_character_scalar( $value, $type, $label );
+			if ( ! is_wp_error( $value ) && isset( $field['unit'] ) ) {
+				$value = kungfu_2026_character_measurement( $value, $field['unit'] );
+			}
 		}
 		if ( is_wp_error( $value ) ) {
 			return $value;
@@ -120,6 +160,12 @@ function kungfu_2026_normalize_character( $input, $schema = null, $path = 'profi
 		$result[ $key ] = $value;
 	}
 	return $result;
+}
+
+/** Remove a matching optional unit from older inputs; numbers are already cm/lb. */
+function kungfu_2026_character_measurement( $value, $unit ) {
+	$pattern = 'cm' === $unit ? '/^([0-9]+(?:\.[0-9]+)?)\s*cm$/i' : '/^([0-9]+(?:\.[0-9]+)?)\s*lbs?$/i';
+	return preg_match( $pattern, $value, $match ) ? $match[1] : $value;
 }
 
 /** All prose is plain text; links and image URLs must use HTTP(S). */
@@ -157,11 +203,12 @@ function kungfu_2026_get_character_document( $post_id ) {
 		} elseif ( 'affiliation' === $key ) {
 			$data['profile']['affiliation'] = '' !== $value ? array( $value ) : array();
 		} else {
-			$data['profile'][ $map[ $key ] ?? $key ] = $value;
+			$target = $map[ $key ] ?? $key;
+			$data['profile'][ $target ] = in_array( $key, array( 'height', 'weight' ), true ) ? kungfu_2026_character_measurement( $value, 'height' === $key ? 'cm' : 'lb' ) : $value;
 		}
 	}
 	foreach ( array( 'power_rank' => 'overall_rank', 'strength' => 'strength', 'agility' => 'agility', 'wisdom' => 'wisdom', 'skill' => 'skills' ) as $old => $key ) {
-		$data['power'][ $key ] = (string) get_post_meta( $post_id, '_akw_character_' . $old, true );
+		$data['power'][0][ $key ] = (string) get_post_meta( $post_id, '_akw_character_' . $old, true );
 	}
 	return $data;
 }
@@ -208,7 +255,7 @@ function kungfu_2026_character_document_editor( $post ) {
 		<h2>Character profile</h2>
 		<div class="akw-character-editor__inner">
 			<label class="akw-character-editor__toggle"><input type="checkbox" name="akw_character_structured" value="1" <?php checked( $enabled ); ?>> Use the structured profile layout</label>
-			<p class="description">Fill in the form or import a complete JSON profile. Use ? for unknown facts. Include units for measurements. Save with the WordPress Update or Publish button.</p>
+			<p class="description">Fill in the form or import a complete JSON profile. Use ? for unknown facts. Enter height in cm and weight in lb as numbers only. Save with the WordPress Update or Publish button.</p>
 			<p class="description">When enabled, this profile supplies the complete page. Previous page content is preserved below and can be restored by unchecking this option.</p>
 			<div id="akw-character-fields"></div>
 			<label id="akw-character-json-label" for="akw-character-document">Profile JSON</label>

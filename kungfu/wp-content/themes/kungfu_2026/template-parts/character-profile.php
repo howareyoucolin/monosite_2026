@@ -12,7 +12,7 @@ $schema  = kungfu_2026_character_schema();
 	<?php elseif ( has_post_thumbnail() ) : ?>
 		<figure class="character-entry__portrait"><?php the_post_thumbnail( 'large' ); ?></figure>
 	<?php endif; ?>
-	<div class="character-entry__facts">
+	<div class="character-entry__facts<?php echo count( $profile['power'] ) > 1 ? ' character-entry__facts--multiple' : ''; ?>">
 		<table class="character-facts">
 			<caption>Character profile</caption>
 			<tbody>
@@ -22,14 +22,7 @@ $schema  = kungfu_2026_character_schema();
 				<?php endforeach; ?>
 			</tbody>
 		</table>
-		<table class="character-facts">
-			<caption>Power level</caption>
-			<tbody>
-				<?php foreach ( $schema['power']['fields'] as $key => $field ) : ?>
-					<tr><th scope="row"><?php echo esc_html( $field['label'] ); ?></th><td><?php echo esc_html( kungfu_2026_character_fact_value( $profile['power'][ $key ] ) ); ?></td></tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
+		<?php get_template_part( 'template-parts/character-power', null, array( 'states' => $profile['power'] ) ); ?>
 	</div>
 	<h3 id="overview">Overview</h3>
 	<?php kungfu_2026_character_prose( $profile['overview'] ); ?>

@@ -13,6 +13,10 @@ function kungfu_2026_mcp_character_json_schema( $fields = null ) {
 			$value = kungfu_2026_mcp_character_json_schema( $field['fields'] );
 		} elseif ( 'repeater' === $field['type'] ) {
 			$value = array( 'type' => 'array', 'maxItems' => 100, 'items' => kungfu_2026_mcp_character_json_schema( $field['fields'] ) );
+			if ( isset( $field['min_items'] ) ) { $value['minItems'] = $field['min_items']; }
+			if ( 'power' === $key ) {
+				$value = array( 'anyOf' => array( $value, kungfu_2026_mcp_character_json_schema( kungfu_2026_character_power_ratings() ) ) );
+			}
 		} elseif ( in_array( $field['type'], array( 'lines', 'gallery' ), true ) ) {
 			$value = array( 'type' => 'array', 'maxItems' => 100, 'items' => array( 'type' => 'string' ) );
 		} elseif ( 'select' === $field['type'] ) {
@@ -23,6 +27,12 @@ function kungfu_2026_mcp_character_json_schema( $fields = null ) {
 		$value['description'] = $field['label'] . ( in_array( $field['type'], array( 'url', 'image', 'gallery' ), true ) ? '; use full HTTP(S) URLs or ? for unknowns.' : '; use ? for unknown facts. Prose is plain text.' );
 		if ( 'select' === $field['type'] ) {
 			$value['description'] = $field['label'] . '; choose ' . implode( ' or ', $field['options'] ) . '.';
+		}
+		if ( 'power' === $key ) {
+			$value['description'] = 'One or more named power states, with separate ratings, fighting style, signature technique, and activation/description. Legacy single-rating objects are accepted and converted to one Base State. Preserve every state on full-profile updates.';
+		}
+		if ( isset( $field['unit'] ) ) {
+			$value['description'] = $field['label'] . '; enter the number without a unit suffix.';
 		}
 		$properties[ $key ] = $value;
 	}

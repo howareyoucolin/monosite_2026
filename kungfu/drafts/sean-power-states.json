@@ -1,0 +1,264 @@
+{
+  "name": "Sean",
+  "nicknames": [
+    "The Local Hero"
+  ],
+  "overview": "Sean is a part-time Local Hero in Flushing City and a former gangster who served three years in prison. He patrols the neighborhood in a Chinese-flag cape, stopping robberies and helping residents while struggling to survive on tips. His genuine desire to become a hero clashes with his pride, temper, criminal history, and habit of judging situations too quickly.",
+  "profile": {
+    "character_type": "Main Character",
+    "height": "178",
+    "weight": "150",
+    "date_of_birth": "1993",
+    "handsomeness": "above average",
+    "occupation": "Part-time Local Hero; occasional street performer; former gangster",
+    "affiliation": [
+      "Local Hero Association",
+      "Jason’s gang — formerly"
+    ],
+    "base_of_operations": [
+      "Flushing City",
+      "Local Alley"
+    ],
+    "status": "Alive"
+  },
+  "power": [
+    {
+      "overall_rank": "—",
+      "strength": "—",
+      "agility": "—",
+      "wisdom": "—",
+      "skills": "—",
+      "name": "Local Hero State",
+      "fighting_style": "Unarmed close-range fighting and acrobatics",
+      "signature_technique": "Horizontal Execution Kick",
+      "description": "Sean fights as the neighborhood’s Local Hero, using punches, kicks, evasive footwork, and acrobatics."
+    },
+    {
+      "overall_rank": "—",
+      "strength": "—",
+      "agility": "—",
+      "wisdom": "—",
+      "skills": "—",
+      "name": "Gangster State",
+      "fighting_style": "Two wrenches",
+      "signature_technique": "Dragon-Tiger Frenzy",
+      "description": "Sean returns to the paired-wrench fighting style associated with his gangster years. Dragon-Tiger Frenzy depends on both weapons and their alternating rhythm."
+    }
+  ],
+  "appearance": {
+    "description": "Sean has a slim, defined build, messy side-swept bangs covering one eye, and a silver earring. He usually wears a partly unbuttoned shirt, ripped jeans, and polished leather shoes. His bright red cape is a Chinese flag taken from a flagpole.",
+    "portrait": "",
+    "gallery": []
+  },
+  "personality": {
+    "traits": [
+      "Proud",
+      "Image-conscious",
+      "Hot-tempered",
+      "Genuinely helpful",
+      "Quick to judge",
+      "Sensitive about his criminal past"
+    ],
+    "description": "Sean wants to be recognized as a respectable hero and willingly helps people, even when the rewards are disappointing. He reacts furiously when others mention his prison sentence or call him a gangster, often interrupting with repeated “Hey!” protests. His theatrical confidence conceals financial insecurity, wounded pride, and a criminal past he has not entirely escaped.",
+    "motivations": [
+      "Protecting local residents",
+      "Earning recognition as a legitimate hero",
+      "Qualifying for full-time Local Hero employment",
+      "Making enough money to support himself",
+      "Leaving his gangster past behind"
+    ]
+  },
+  "abilities": [
+    {
+      "name": "Horizontal Execution Kick",
+      "description": "Sean launches himself forward with his body nearly horizontal and one leg extended. He demonstrates enough force to break a wooden post and crush the front of a Mercedes-Benz GLA 250. He also uses the kick in the coordinated attack against Raymond.",
+      "limitations": "Requires a committed forward attack. Powerful opponents can block or counter it, and his destructive strength does not prevent embarrassing mistakes or collateral damage."
+    },
+    {
+      "name": "Dragon-Tiger Frenzy",
+      "description": "A rapid, alternating barrage performed with two wrenches. Sean moves around his opponent and counts his strikes aloud. Against Dave, he lands two thousand blows before both wrenches break.",
+      "limitations": "Depends on having both weapons and maintaining their alternating rhythm. One wrench cannot reproduce the complete technique, and exceptionally durable opponents can survive the barrage."
+    },
+    {
+      "name": "Agility and close-range fighting",
+      "description": "Uses evasive footwork, punches, kicks, sweeps, and spinning throws. His speed lets him evade Dave’s ordinary punches, and he overwhelms Yangtze River with an unarmed assault after Lazy Guy’s death.",
+      "limitations": "Can be caught by sudden acceleration, deception, or stronger opponents. Dave’s newly developed Muscle Dash closes the distance before Sean can evade."
+    },
+    {
+      "name": "Acrobatics",
+      "description": "Uses running jumps, aerial turns, and controlled landings during rescues and performances. He rescues a cat from a tree and survives the fall without injury.",
+      "limitations": "His athletic ability does not guarantee sound judgment; a public demonstration ends with him damaging somebody else’s car."
+    },
+    {
+      "name": "Violin playing",
+      "description": "Plays the violin with skill and passion while busking in a subway station to earn money for his damaged phone.",
+      "limitations": "He still relies on donations and has no guaranteed income."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Two wrenches",
+      "description": "Weapons associated with Sean’s gangster years and the Dragon-Tiger Frenzy. He buries them when trying to leave that life behind, but takes up wrenches again during his battle with Dave. The pair used in that fight eventually breaks."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Chinese-flag cape",
+      "description": "His signature heroic accessory. He wears it while patrolling, making dramatic entrances, and performing."
+    },
+    {
+      "name": "Violin",
+      "description": "Used for subway busking when he needs extra income."
+    },
+    {
+      "name": "Portable electric fan",
+      "description": "Positioned behind him during his subway performance to keep his cape fluttering indoors."
+    },
+    {
+      "name": "Bicycle",
+      "description": "Bought with his increased tips to improve his patrols. It is later stolen, leaving only the front wheel locked to a pole."
+    }
+  ],
+  "background": [
+    {
+      "title": "Childhood in Local Alley",
+      "description": "Sean grows up alongside Canelo in Local Alley. They share ambitions of becoming tough gangsters and later reminisce about their childhood mischief and the graffiti still visible from Canelo’s apartment."
+    },
+    {
+      "title": "Gangster years and imprisonment",
+      "description": "Sean commits robberies alongside Canelo and Robinson and serves under Jason. After brutally beating the mayor’s son with his wrenches and leaving him in a vegetative state, he receives a three-year prison sentence. His time in prison helps turn his attention toward heroes and justice."
+    },
+    {
+      "title": "Life as a part-time hero",
+      "description": "His criminal record prevents him from qualifying for full-time Local Hero employment. He receives no fixed hourly wage and survives on voluntary tips and gifts. Despite the financial strain, he continues rescuing residents and patrolling the neighborhood."
+    },
+    {
+      "title": "Confrontation with the Underwear",
+      "description": "Sean once bullies and robs Dave before Dave becomes the Underwear. During their later confrontation, Sean resumes fighting with two wrenches and unleashes Dragon-Tiger Frenzy. Dave withstands the assault, then defeats him with Muscle Dash."
+    },
+    {
+      "title": "Conflict with Yangtze River",
+      "description": "Sean confronts Yangtze River over an assault on Marvel and recruits Lazy Guy to help. After Yangtze kills Lazy Guy, Sean attacks in fury and drives Yangtze back. He abandons the pursuit to catch an innocent woman thrown into his path, allowing Yangtze to escape."
+    },
+    {
+      "title": "Alliance against Raymond",
+      "description": "Sean reluctantly joins Canelo and Robinson against Raymond. Their coordinated attack briefly gains ground, but Raymond later defeats him. Sean subsequently leaves the hospital without paying because he cannot afford the bill and resumes earning money on the street."
+    },
+    {
+      "title": "Running gag: denying his gangster past",
+      "description": "Sean insists on being called a Local Hero and angrily protests whenever witnesses, reporters, or acquaintances mention his criminal history. Even severe injuries do not stop him from briefly reviving to argue about his reputation before collapsing again."
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Canelo",
+      "type": "Childhood friend and rival",
+      "description": "They grow up together and share a gangster past. Sean later opposes Canelo’s crimes but can still reminisce with him or cooperate against a common threat.",
+      "url": "https://novel.369usa.com/characters/canelo/"
+    },
+    {
+      "name": "Robinson",
+      "type": "Former criminal associate and occasional ally",
+      "description": "Commits robbery alongside Sean in the past and later recruits him into the alliance against Raymond.",
+      "url": "https://novel.369usa.com/characters/robinson/"
+    },
+    {
+      "name": "Jason",
+      "type": "Former boss",
+      "description": "Sean once serves under Jason. Jason regards his departure as a disappointment, while Sean remains emotional about their shared past but insists that his criminal life is over.",
+      "url": ""
+    },
+    {
+      "name": "Lazy Guy",
+      "type": "Deceased colleague",
+      "description": "A fellow Local Hero who accompanies Sean on patrol. Sean saves him during the HJV crisis, but later recruits him into a battle in which Yangtze River kills him.",
+      "url": ""
+    },
+    {
+      "name": "Dave",
+      "type": "Former victim and later opponent",
+      "description": "Sean robs and beats him during his gangster years. Their later battles reverse the power balance, although Sean’s speed and wrench techniques challenge Dave.",
+      "url": ""
+    },
+    {
+      "name": "Yangtze River",
+      "type": "Rival Local Hero and enemy",
+      "description": "Sean confronts Yangtze over predatory behavior and becomes enraged after Yangtze kills Lazy Guy.",
+      "url": ""
+    },
+    {
+      "name": "Lawson",
+      "type": "Opponent",
+      "description": "Manipulates Sean’s sympathy with the Golden Bow, then stabs him. Sean nearly defeats him despite the wound but collapses from blood loss.",
+      "url": ""
+    },
+    {
+      "name": "Grayson",
+      "type": "Former criminal associate",
+      "description": "Accompanies Sean, Canelo, and Robinson during a robbery despite already being a police officer.",
+      "url": ""
+    }
+  ],
+  "references": [
+    {
+      "title": "Justice of a Local Hero",
+      "url": "https://novel.369usa.com/justice-of-a-local-hero/"
+    },
+    {
+      "title": "It Sucks to Be a Part-Timer",
+      "url": "https://novel.369usa.com/it-sucks-to-be-a-part-timer/"
+    },
+    {
+      "title": "Memories of Local Alley",
+      "url": "https://novel.369usa.com/memories-of-local-alley/"
+    },
+    {
+      "title": "The Despicable Beggar",
+      "url": "https://novel.369usa.com/the-despicable-beggar/"
+    },
+    {
+      "title": "The Underwear — The Origin",
+      "url": "https://novel.369usa.com/the-underwear-the-origin/"
+    },
+    {
+      "title": "Sean the Gangster",
+      "url": "https://novel.369usa.com/sean-the-gangster/"
+    },
+    {
+      "title": "The Underwear vs. Local Hero — Part 1",
+      "url": "https://novel.369usa.com/the-underwear-vs-local-hero-part-1/"
+    },
+    {
+      "title": "The Underwear vs. Local Hero — Part 2",
+      "url": "https://novel.369usa.com/the-underwear-vs-local-hero-part-2/"
+    },
+    {
+      "title": "Crossroads of the Damned",
+      "url": "https://novel.369usa.com/crossroads-of-the-damned/"
+    },
+    {
+      "title": "When Local Heroes Collide",
+      "url": "https://novel.369usa.com/when-local-heroes-collide/"
+    },
+    {
+      "title": "When Local Heroes Fall",
+      "url": "https://novel.369usa.com/when-local-heroes-fall/"
+    },
+    {
+      "title": "Raymond vs. Gangsters",
+      "url": "https://novel.369usa.com/raymond-vs-gangsters/"
+    },
+    {
+      "title": "Long Tailing",
+      "url": "https://novel.369usa.com/long-tailing/"
+    },
+    {
+      "title": "The Unkillable Man",
+      "url": "https://novel.369usa.com/the-unkillable-man/"
+    },
+    {
+      "title": "Calm Before the Storm",
+      "url": "https://novel.369usa.com/calm-before-the-storm/"
+    }
+  ]
+}
