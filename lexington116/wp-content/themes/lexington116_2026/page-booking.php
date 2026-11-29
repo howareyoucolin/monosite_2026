@@ -26,7 +26,7 @@ list( $min_date, $max_date ) = lexington116_booking_window();
         </section>
         <section class="booking-details" aria-labelledby="details-title">
             <h2 id="details-title"><span>02</span> Your details</h2><p class="booking-hint">Name and phone number are required.</p>
-            <div class="booking-field"><label for="booking-duration">Massage session</label><select id="booking-duration" name="duration" required><option value="20">20 minutes · $39</option><option value="30">30 minutes · $49</option><option value="60" selected>60 minutes · $79</option></select></div>
+            <div class="booking-field"><label for="booking-duration">Massage session</label><select id="booking-duration" name="duration" required><option value="20">20 minutes · $39</option><option value="30">30 minutes · $50</option><option value="60" selected>60 minutes · $65</option></select></div>
             <div class="booking-field"><label for="booking-name">Your name</label><input id="booking-name" name="name" autocomplete="name" maxlength="150" required></div>
             <div class="booking-field"><label for="booking-phone">Phone number</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="[0-9\s\+\(\)\.\-]{10,40}" title="Enter your phone number, including the area code." placeholder="646-555-0123" required></div>
             <div class="booking-field"><label for="booking-notes">Anything we should know? <span>(optional)</span></label><textarea id="booking-notes" name="notes" rows="5" maxlength="2000" placeholder="Preferences or questions about your visit"></textarea></div>

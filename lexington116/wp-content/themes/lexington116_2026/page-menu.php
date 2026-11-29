@@ -14,8 +14,8 @@ get_header();
         <div class="menu-section-heading"><h2 id="menu-rates-title">Massage sessions</h2><span>Duration / Price</span></div>
         <dl class="rate-list">
             <div><dt><strong>20</strong> minutes</dt><dd>$39</dd></div>
-            <div><dt><strong>30</strong> minutes</dt><dd>$49</dd></div>
-            <div><dt><strong>60</strong> minutes</dt><dd>$79</dd></div>
+            <div><dt><strong>30</strong> minutes</dt><dd>$50</dd></div>
+            <div><dt><strong>60</strong> minutes</dt><dd>$65</dd></div>
         </dl>
         <aside class="menu-special" aria-labelledby="special-title">
             <span class="special-symbol" aria-hidden="true">✧</span>

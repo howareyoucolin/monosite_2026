@@ -10,8 +10,8 @@
 	<div class="mid">
 		<div class="container">
 		<div class="unit">
-			<h2>我们在纽约有4个诊所分布于法拉盛和曼哈顿</h2>
-			<p>德誉堂交通便利,方便患者,于法拉盛和曼哈顿有四个诊所，诊所就环境诊舒适优雅，空间大。</p>
+			<h2>我们在纽约法拉盛有3个诊所</h2>
+			<p>德誉堂在法拉盛设有三个诊所，交通便利，就诊环境舒适宽敞。</p>
 		</div>
 		
 		<div class="h30"></div>
@@ -45,18 +45,6 @@
 	133-16 41st Road. Flushing NY 11355
 
 	<a href="tel:347-368-6435" target="_blank">347-368-6435</a>
-
-	</div>
-
-	<div class="col-md-6" style="margin-bottom:25px;">
-
-	<iframe src="https://maps.google.com/maps?q=421%207th%20Ave%2C%20New%20York%2C%20NY%2010001&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="370" frameborder="0" style="border:0" allowfullscreen></iframe>
-
-	421 7th Ave Suite 310, New York, NY 10001<br>
-	（美德森广场斜对面，33街）<br>
-	张德超 纽约中医（急事情请留讯息）
-
-	<a href="tel:718-888-0255" target="_blank">718-888-0255</a>
 
 	</div>
 

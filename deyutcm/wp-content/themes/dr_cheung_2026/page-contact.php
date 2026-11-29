@@ -10,8 +10,8 @@
 	<div class="mid">
 		<div class="container">
 		<div class="unit">
-			<h2>我们在纽约有4个诊所分布于法拉盛和曼哈顿</h2>
-			<p>德誉堂交通便利,方便患者,于法拉盛和曼哈顿有四个诊所，诊所就环境诊舒适优雅，空间大。</p>
+			<h2>我们在纽约法拉盛有3个诊所</h2>
+			<p>德誉堂在法拉盛设有三个诊所，交通便利，就诊环境舒适宽敞。</p>
 		</div>
 		
 		<div class="h30"></div>
@@ -69,26 +69,6 @@
 	133-16 41st Road. Flushing NY 11355
 
 	<a href="tel:347-368-6435" target="_blank">347-368-6435</a>
-
-	</div>
-
-	<div class="col-md-6" style="margin-bottom:25px;">
-
-	<div class="dy-map-media">
-        <div class="dy-map-preview" role="status" data-embed="https://maps.google.com/maps?q=421%207th%20Ave%2C%20New%20York%2C%20NY%2010001&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" data-title="421 7th Ave Suite 310, New York NY 10001">
-            <svg class="dy-map-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span class="dy-map-label">地图加载中…</span>
-            <span class="dy-map-address">421 7th Ave Suite 310, New York NY 10001</span>
-
-        </div>
-    </div>
-    <a class="dy-map-external" href="https://www.google.com/maps/search/?api=1&amp;query=421+7th+Ave+Suite+310%2C+New+York+NY+10001" target="_blank" rel="noopener noreferrer">在 Google 地图打开 ↗<span class="screen-reader-text">（新标签页）</span></a><br>
-
-	421 7th Ave Suite 310, New York, NY 10001<br>
-	（美德森广场斜对面，33街）<br>
-	张德超 纽约中医（急事情请留讯息）
-
-	<a href="tel:718-888-0255" target="_blank">718-888-0255</a>
 
 	</div>
 

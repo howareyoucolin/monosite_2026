@@ -57,8 +57,8 @@ is preserved. After deploying this update, visit wp-admin once to create them.
 The templates are `page-about-lumi.php`, `page-menu.php`, and `page-contact-us.php`.
 Additional content saved in each page's WordPress editor appears below the layout.
 
-The menu uses the supplied rate card: 20 minutes $39, 30 minutes $49, and 60
-minutes $79. Business hours are 9:30 am–9:30 pm; the new-customer special window
+The menu uses the supplied rate card: 20 minutes $39, 30 minutes $50, and 60
+minutes $65. Business hours are 9:30 am–9:30 pm; the new-customer special window
 is 9:30 am–2:30 pm (no discount amount was supplied). The Menu page suppresses
 phone/address output in the shared footer and booking dialog as well.
 Contact Us uses the supplied contact details unless overridden in the Customizer.
