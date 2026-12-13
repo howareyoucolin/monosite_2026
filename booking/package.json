@@ -1,0 +1,8 @@
+{
+  "name": "booking",
+  "private": true,
+  "scripts": {
+    "deploy": "./deploy.sh",
+    "deploy:dry": "./deploy.sh --dry-run"
+  }
+}

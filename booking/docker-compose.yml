@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8700:80"
+    volumes:
+      - ./html:/var/www/html:ro

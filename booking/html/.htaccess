@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Production uses the bare domain as the document root directory name.
+RewriteCond %{DOCUMENT_ROOT} /((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})/?$ [NC]
+RewriteRule ^ - [E=CANONICAL_HOST:%1]
+
+RewriteCond %{ENV:CANONICAL_HOST} !^$
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+# Capture the original path so percent-encoded characters stay encoded.
+RewriteCond %{THE_REQUEST} ^[^[:space:]]+[[:space:]]+(/[^?[:space:]]*)
+RewriteRule ^ https://%{ENV:CANONICAL_HOST}%1 [R=301,L,NE]
