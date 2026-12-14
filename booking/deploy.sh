@@ -29,6 +29,7 @@ Options:
   --delete                  Remove remote files that no longer exist locally
                             (rsync transport only)
   --dry-run                 Preview changes without uploading anything
+  --skip-migrate            Upload files without applying database migrations
   --no-progress             Hide per-file upload progress output
   -h, --help                Show this help
 
@@ -254,6 +255,7 @@ SSH_PORT="${CONFIG_SSH_PORT:-22}"
 SSH_KEY="${CONFIG_SSH_KEY:-}"
 DELETE_REMOTE=0
 DRY_RUN=0
+SKIP_MIGRATE=0
 SHOW_PROGRESS=1
 
 while [[ $# -gt 0 ]]; do
@@ -370,6 +372,10 @@ while [[ $# -gt 0 ]]; do
       DRY_RUN=1
       shift
       ;;
+    --skip-migrate)
+      SKIP_MIGRATE=1
+      shift
+      ;;
     --no-progress)
       SHOW_PROGRESS=0
       shift
@@ -466,6 +472,21 @@ if [[ -z "$SSH_KEY" && $DRY_RUN -eq 0 ]]; then
   printf 'SSH key not configured. Type your SSH password, press Enter, and note that nothing will appear while you type.\n'
 fi
 
+run_deploy_migrations() {
+  if [[ $DRY_RUN -eq 1 || $SKIP_MIGRATE -eq 1 ]] ||
+     ! compgen -G "$SITE_DIR/database/migrations/*.php" >/dev/null; then
+    return 0
+  fi
+
+  if [[ "$SITE_NAME" != "$(basename "$SITE_DIR")" ]]; then
+    printf 'Error: this directory has migrations for its own site. Use --skip-migrate to deploy another site.\n' >&2
+    return 1
+  fi
+
+  printf 'Applying remote database migrations before upload.\n'
+  bash "$SITE_DIR/migrate.sh" --remote
+}
+
 if [[ "$TRANSPORT" == "scp" ]]; then
   if [[ $DELETE_REMOTE -eq 1 ]]; then
     printf 'Error: --delete is only supported with the rsync transport.\n' >&2
@@ -496,6 +517,7 @@ if [[ "$TRANSPORT" == "scp" ]]; then
       SCP_CMD+=(-q)
     fi
     SCP_CMD+=("${AUTH_OPTIONS[@]}")
+    run_deploy_migrations
     "${SCP_CMD[@]}" "${SCP_SOURCES[@]}" "$REMOTE_DESTINATION"
   fi
 else
@@ -523,6 +545,7 @@ else
     RSYNC_ARGS+=(--progress)
   fi
 
+  run_deploy_migrations
   rsync "${RSYNC_ARGS[@]}" "$SOURCE_DIR/" "$REMOTE_DESTINATION"
 fi
 

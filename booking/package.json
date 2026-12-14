@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "deploy": "./deploy.sh",
-    "deploy:dry": "./deploy.sh --dry-run"
+    "deploy:dry": "./deploy.sh --dry-run",
+    "migrate": "bash ./migrate.sh"
   }
 }

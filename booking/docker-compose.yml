@@ -5,3 +5,39 @@ services:
       - "127.0.0.1:8700:80"
     volumes:
       - ./html:/var/www/html:ro
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: booking
+      DB_USERNAME: booking
+      DB_PASSWORD: booking-local
+
+  db:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:8701:3306"
+    environment:
+      MYSQL_DATABASE: booking
+      MYSQL_USER: booking
+      MYSQL_PASSWORD: booking-local
+      MYSQL_ROOT_PASSWORD: booking-local-root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=TCP -h 127.0.0.1 -u \"$${MYSQL_USER}\" \"$${MYSQL_DATABASE}\" -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "127.0.0.1:8702:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
