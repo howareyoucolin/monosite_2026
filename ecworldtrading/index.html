@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the EC World Trading wholesale houseplant catalog.">
+  <title>EC World Trading | Wholesale Houseplants</title>
+  <link rel="stylesheet" href="styles.css?v=40">
+  <script src="site.js?v=25" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-wordmark" href="index.html" aria-label="EC World Trading home">
+        <span class="header-emblem" aria-hidden="true"></span>
+        <span class="header-wordmark-text">
+          <span>EC World</span>
+          <span>Trading</span>
+        </span>
+      </a>
+      <form class="header-search" role="search" action="index.html#plants">
+        <input type="search" name="q" aria-label="Search plants" placeholder="Search plants…" data-plant-search>
+        <button type="submit" aria-label="Submit plant search"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <div class="header-actions">
+        <details name="header-action">
+          <summary class="header-login">
+            <span class="account-icon" aria-hidden="true"></span>
+            <span class="account-label">
+              <span>Sign in</span>
+              <strong>Account</strong>
+            </span>
+          </summary>
+          <div class="header-panel">
+            <strong>Trade account</strong>
+            <p>Wholesale sign-in opens with the trade portal.</p>
+            <a href="index.html#wholesale">About wholesale access</a>
+          </div>
+        </details>
+        <details name="header-action">
+          <summary class="header-cart" aria-label="Shopping cart, 0 items">
+            <span class="cart-symbol" aria-hidden="true"><span class="cart-icon"></span></span>
+            <span class="cart-count" aria-hidden="true">0</span>
+          </summary>
+          <div class="header-panel">
+            <strong data-cart-heading>Your cart is empty</strong>
+            <ul class="cart-items" data-cart-items hidden></ul>
+            <a href="index.html#plants">Browse plants</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html#plants">All Plants</a>
+      <a href="about.html">About Us</a>
+      <a href="index.html#wholesale">Wholesale Inquiry</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="home" id="main">
+    <div class="home-hero">
+      <div class="home-intro shell">
+        <section class="brand-intro" aria-labelledby="intro-title">
+          <h1 id="intro-title">Wholesale plants for retailers</h1>
+          <p>EC World Trading supplies tropical foliage and easy-care houseplants to garden centers, plant shops, and independent retailers.</p>
+        </section>
+        <section class="inquiry" id="wholesale" aria-labelledby="inquiry-title">
+          <header class="inquiry-heading">
+            <h2 id="inquiry-title">Wholesale inquiry</h2>
+            <p>Apply for a trade account to view wholesale prices. Anyone can browse plants, and approved members can sign in to see pricing.</p>
+          </header>
+          <form class="inquiry-form" method="dialog" data-inquiry-form>
+            <label class="inquiry-wide" for="inquiry-company">
+              Company name
+              <input id="inquiry-company" name="company" type="text" autocomplete="organization" required>
+            </label>
+            <label for="inquiry-last-name">
+              Last name
+              <input id="inquiry-last-name" name="last_name" type="text" autocomplete="family-name" required>
+            </label>
+            <label for="inquiry-first-name">
+              First name
+              <input id="inquiry-first-name" name="first_name" type="text" autocomplete="given-name" required>
+            </label>
+            <label for="inquiry-email">
+              Email address
+              <input id="inquiry-email" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label for="inquiry-phone">
+              Phone number
+              <input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label class="inquiry-wide" for="inquiry-address">
+              Address
+              <textarea id="inquiry-address" name="address" autocomplete="street-address" rows="2" required></textarea>
+            </label>
+            <label class="inquiry-wide" for="inquiry-message">
+              <span>Additional message <span class="inquiry-optional">(optional)</span></span>
+              <textarea id="inquiry-message" name="message" rows="2"></textarea>
+            </label>
+            <label for="inquiry-username">
+              Username
+              <input id="inquiry-username" name="username" type="text" autocomplete="username" autocapitalize="none" required>
+            </label>
+            <label for="inquiry-password">
+              Password
+              <input id="inquiry-password" name="password" type="password" autocomplete="new-password" required>
+            </label>
+            <div class="inquiry-actions inquiry-wide">
+              <button class="button" type="submit">Request wholesale access <span aria-hidden="true">↗</span></button>
+              <p class="inquiry-status" role="status" data-inquiry-status>Demo form for design review.</p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <section class="catalog shell" id="plants" aria-label="Plant catalog">
+      <div class="catalog-tabs" role="tablist" aria-label="Plant collections">
+        <button id="tab-featured" type="button" role="tab" aria-selected="true" aria-controls="plant-collection" data-catalog-tab="all">Featured Plants</button>
+        <button id="tab-new-arrivals" type="button" role="tab" aria-selected="false" aria-controls="plant-collection" tabindex="-1" data-catalog-tab="new">New Arrivals</button>
+        <button id="tab-best-sellers" type="button" role="tab" aria-selected="false" aria-controls="plant-collection" tabindex="-1" data-catalog-tab="best">Best Sellers</button>
+      </div>
+      <div class="catalog-panel" id="plant-collection" role="tabpanel" aria-labelledby="tab-featured" tabindex="0">
+        <p class="catalog-results" role="status" data-catalog-results hidden></p>
+        <p class="catalog-results" data-pricing-preview hidden>Sample wholesale prices</p>
+        <p class="cart-status" role="status" data-cart-status></p>
+        <div class="plant-grid" id="featured-grid">
+          <article class="plant-card" data-search="4″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical">
+            <a href="product.html?plant=monstera&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/monstera-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Monstera</h3>
+                <p class="card-price" data-sample-price="$8.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Monstera, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Epipremnum aureum Trailing vines with gold-flecked, heart-shaped leaves." data-categories="tropical easy" data-collections="best">
+            <a href="product.html?plant=pothos&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/pothos-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Golden Pothos</h3>
+                <p class="card-price" data-sample-price="$5.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Golden Pothos, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Zamioculcas zamiifolia Upright stems lined with glossy oval leaflets." data-categories="easy">
+            <a href="product.html?plant=zz&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/zz-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>ZZ Plant</h3>
+                <p class="card-price" data-sample-price="$7.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: ZZ Plant, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Dracaena trifasciata Tall, striped leaves with an upright silhouette." data-categories="easy" data-collections="best">
+            <a href="product.html?plant=snake&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/snake-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Snake Plant</h3>
+                <p class="card-price" data-sample-price="$6.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Snake Plant, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Ficus elastica Burgundy Dark, glossy leaves." data-categories="tropical" data-collections="new">
+            <a href="product.html?plant=rubber-plant&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/rubber-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Rubber Plant</h3>
+                <p class="card-price" data-sample-price="$8.00">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Rubber Plant, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Chlorophytum comosum Vittatum Striped, arching leaves." data-categories="easy" data-collections="new">
+            <a href="product.html?plant=spider-plant&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/spider-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Spider Plant</h3>
+                <p class="card-price" data-sample-price="$5.75">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Spider Plant, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Spathiphyllum Dark green leaves with white spathes." data-categories="tropical" data-collections="new">
+            <a href="product.html?plant=peace-lily&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/peace-lily-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Peace Lily</h3>
+                <p class="card-price" data-sample-price="$8.75">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Peace Lily, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="4″ grow pot Asplenium nidus Wavy, bright green fronds." data-categories="tropical" data-collections="new">
+            <a href="product.html?plant=bird-nest-fern&amp;size=4">
+              <div class="card-photo">
+                <img src="assets/images/bird-nest-fern-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Bird’s Nest Fern</h3>
+                <p class="card-price" data-sample-price="$7.75">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Bird’s Nest Fern, 4-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="6″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical" data-collections="new best" hidden>
+            <a href="product.html?plant=monstera&amp;size=6">
+              <div class="card-photo">
+                <img src="assets/images/monstera-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Monstera</h3>
+                <p class="card-price" data-sample-price="$14.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Monstera, 6-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="6″ grow pot Epipremnum aureum Trailing vines with gold-flecked, heart-shaped leaves." data-categories="tropical easy" data-collections="new" hidden>
+            <a href="product.html?plant=pothos&amp;size=6">
+              <div class="card-photo">
+                <img src="assets/images/pothos-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Golden Pothos</h3>
+                <p class="card-price" data-sample-price="$9.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Golden Pothos, 6-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="6″ grow pot Zamioculcas zamiifolia Upright stems lined with glossy oval leaflets." data-categories="easy" data-collections="new best" hidden>
+            <a href="product.html?plant=zz&amp;size=6">
+              <div class="card-photo">
+                <img src="assets/images/zz-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>ZZ Plant</h3>
+                <p class="card-price" data-sample-price="$13.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: ZZ Plant, 6-inch pot">Add to Cart</button>
+          </article>
+          <article class="plant-card" data-search="6″ grow pot Dracaena trifasciata Tall, striped leaves with an upright silhouette." data-categories="easy" data-collections="new" hidden>
+            <a href="product.html?plant=snake&amp;size=6">
+              <div class="card-photo">
+                <img src="assets/images/snake-cutout.webp" alt="" width="720" height="720" loading="lazy">
+              </div>
+              <div class="card-copy">
+                <h3>Snake Plant</h3>
+                <p class="card-price" data-sample-price="$11.50">Sign in for pricing</p>
+              </div>
+            </a>
+            <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Snake Plant, 6-inch pot">Add to Cart</button>
+          </article>
+        </div>
+        <div class="catalog-more-controls" data-catalog-more-controls hidden>
+          <p class="catalog-more-copy" data-catalog-more-copy>Explore more of our plant catalog.</p>
+          <button class="catalog-more" type="button" aria-controls="featured-grid" aria-expanded="false" data-catalog-more>View More Plants</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ordering shell" aria-labelledby="ordering-title">
+      <h2 id="ordering-title">How Wholesale Ordering Works</h2>
+      <ol class="ordering-steps" role="list">
+        <li>
+          <span class="ordering-icon ordering-icon-catalog" aria-hidden="true"></span>
+          <h3>Browse the catalog</h3>
+          <p>Explore tropical foliage and houseplants, and check the available grow pot sizes on each plant’s page.</p>
+          <a class="ordering-link" href="#plants">Browse plants <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <span class="ordering-icon ordering-icon-form" aria-hidden="true"></span>
+          <h3>Request a wholesale account</h3>
+          <p>Submit the wholesale inquiry form with your business and contact details so our team can review your application.</p>
+          <a class="ordering-link" href="#wholesale">Open inquiry form <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <span class="ordering-icon ordering-icon-lock" aria-hidden="true"></span>
+          <h3>Sign in to view pricing</h3>
+          <p>Once your account is approved, sign in to see wholesale prices as you browse the catalog.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer home-footer">
+    <div class="shell footer-inner">
+      <div class="footer-contact">
+        <a class="footer-wordmark" href="index.html">E.C. World Trading Corporation</a>
+        <address class="footer-address">
+          <span>55 Onderdonk Ave, Ridgewood, NY 11385</span>
+          <span>Phone <a href="tel:+17188211369">718-821-1369</a></span>
+          <span>Fax 718-821-1311</span>
+          <a href="mailto:info@ecworldtrading.com">info@ecworldtrading.com</a>
+        </address>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#plants">All Plants</a>
+        <a href="about.html">About Us</a>
+        <a href="#wholesale">Wholesale Inquiry</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <p class="footer-copyright">© 2026 EC World Trading</p>
+    </div>
+  </footer>
+</body>
+</html>
