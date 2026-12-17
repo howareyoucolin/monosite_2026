@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS cz_postmeta (
     post_id BIGINT UNSIGNED NOT NULL,
     price DECIMAL(10, 2) UNSIGNED DEFAULT NULL,
     item_number VARCHAR(64) DEFAULT NULL,
+    product_images JSON DEFAULT NULL,
     PRIMARY KEY (post_id),
     FOREIGN KEY (post_id) REFERENCES wp_posts (ID) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

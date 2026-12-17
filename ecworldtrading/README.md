@@ -27,12 +27,14 @@ The deploy script previews and uploads theme files. Activate the theme from **Ap
 
 ## Products
 
-WordPress loads `wp-content/mu-plugins/ecworldtrading-products.php` automatically. Copy that file to the same directory on the host and save **Settings → Permalinks** once if the site uses pretty URLs. The theme deploy covers the theme files.
+WordPress loads `wp-content/mu-plugins/ecworldtrading-products.php` automatically. Copy it and the `ecworldtrading-product-gallery.js` and `.css` files to the same directory on the host, then save **Settings → Permalinks** once if the site uses pretty URLs. The theme deploy covers the theme files.
 
 Manage products and nested categories under **Products** in WordPress. Use the editor for the description, care notes, and tables, and set a featured image for each product.
+Use the **Images** tab in the product editor sidebar to add, drag to reorder, and remove product images. The first row is the featured image. Removing every row also clears the featured image. The product page displays each attachment only once.
 Use the **Homepage** checkbox in the product editor to include a product in Featured Plants. New Arrivals shows the latest eight published products.
 
 Import `cz_postmeta.sql` into the WordPress database through phpMyAdmin before editing prices or item numbers. The custom table is always named `cz_postmeta`. If your host uses a different WordPress table prefix, adjust the references to `wp_posts` and `wp_postmeta` in the SQL file for that host.
+If the table already exists and lacks the `product_images` column, run `cz_postmeta_images.sql` once before using the Images tab.
 
 Edit both fields in the **Product Details** panel. Saved item numbers appear on product detail pages. Homepage cards display the saved price or “Price on request” when the price is blank.
 

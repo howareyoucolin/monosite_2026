@@ -8,12 +8,33 @@ $product_terms = $is_product ? get_the_terms( $product_id, 'ecwt_product_categor
 $categories = $is_product
     ? ( is_array( $product_terms ) ? implode( ', ', wp_list_pluck( $product_terms, 'name' ) ) : '' )
     : 'Lucky Bamboo, Tier Bamboo';
+list( $images, $gallery_block, $has_saved_gallery ) = $is_product
+    ? ecworldtrading_product_gallery( $product_id )
+    : array( array(), null, false );
 $featured_image_id = $is_product ? (int) get_post_thumbnail_id( $product_id ) : 0;
 $demo_thumbnail_id = (int) get_post_meta( $product_id, 'ecwt_demo_thumbnail_id', true );
-$show_demo_gallery = ! $is_product || (
+$show_demo_gallery = ! $gallery_block && ! $has_saved_gallery && ( ! $is_product || (
     'five-tier-tower-lucky-bamboo' === get_post_field( 'post_name', $product_id )
     && ( ! $featured_image_id || $featured_image_id === $demo_thumbnail_id )
-);
+) );
+
+if ( $show_demo_gallery ) {
+    $demo_images = array(
+        'monstera-cutout.webp'     => 'Monstera',
+        'zz-cutout.webp'           => 'ZZ Plant',
+        'spider-plant-cutout.webp' => 'Spider Plant',
+        'peace-lily-cutout.webp'   => 'Peace Lily',
+    );
+    $images = array();
+    foreach ( $demo_images as $file => $name ) {
+        $url = get_theme_file_uri( 'assets/images/' . $file );
+        $images[] = array(
+            'large' => array( $url, 720, 720 ),
+            'image' => $url,
+            'alt'   => $name . ' in a charcoal nursery pot',
+        );
+    }
+}
 ?>
   <main class="shell bamboo-product" id="main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -24,32 +45,27 @@ $show_demo_gallery = ! $is_product || (
       <span aria-current="page"><?php echo esc_html( $product_title ); ?></span>
     </nav>
 
-    <div class="bamboo-overview<?php echo $featured_image_id || $show_demo_gallery ? '' : ' bamboo-overview-text'; ?>">
-      <?php if ( $featured_image_id && ! $show_demo_gallery ) : ?>
-        <figure class="bamboo-photo">
-          <?php echo get_the_post_thumbnail( $product_id, 'large' ); ?>
-        </figure>
-      <?php elseif ( $show_demo_gallery ) : ?>
-      <div class="bamboo-gallery">
-        <figure class="bamboo-photo">
-          <img id="bamboo-main-photo" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/monstera-cutout.webp' ) ); ?>" alt="Monstera in a charcoal nursery pot" width="720" height="720" fetchpriority="high">
-          <figcaption>Demo photos</figcaption>
-        </figure>
-        <div class="bamboo-thumbnails" role="group" aria-label="Choose a demo photo" data-bamboo-thumbnails hidden>
-          <button type="button" aria-controls="bamboo-main-photo" aria-pressed="true">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/monstera-cutout.webp' ) ); ?>" alt="Monstera in a charcoal nursery pot" width="720" height="720">
-          </button>
-          <button type="button" aria-controls="bamboo-main-photo" aria-pressed="false">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/zz-cutout.webp' ) ); ?>" alt="ZZ Plant in a charcoal nursery pot" width="720" height="720">
-          </button>
-          <button type="button" aria-controls="bamboo-main-photo" aria-pressed="false">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/spider-plant-cutout.webp' ) ); ?>" alt="Spider Plant in a charcoal nursery pot" width="720" height="720">
-          </button>
-          <button type="button" aria-controls="bamboo-main-photo" aria-pressed="false">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/peace-lily-cutout.webp' ) ); ?>" alt="Peace Lily in a charcoal nursery pot" width="720" height="720">
-          </button>
+    <div class="bamboo-overview<?php echo $images ? '' : ' bamboo-overview-text'; ?>">
+      <?php if ( $images ) : ?>
+        <?php $main_image = $images[0]; ?>
+        <div class="bamboo-gallery">
+          <figure class="bamboo-photo">
+            <img id="bamboo-main-photo" src="<?php echo esc_url( $main_image['large'][0] ); ?>" alt="<?php echo esc_attr( $main_image['alt'] ); ?>" width="<?php echo esc_attr( $main_image['large'][1] ); ?>" height="<?php echo esc_attr( $main_image['large'][2] ); ?>" fetchpriority="high">
+            <?php if ( $show_demo_gallery ) : ?>
+              <figcaption>Demo photos</figcaption>
+            <?php endif; ?>
+          </figure>
+          <?php if ( count( $images ) > 1 ) : ?>
+            <div class="bamboo-thumbnails" role="group" aria-label="Choose a product photo" data-bamboo-thumbnails hidden>
+              <?php foreach ( $images as $index => $image ) : ?>
+                <button type="button" aria-controls="bamboo-main-photo" aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( 'View photo %d', $index + 1 ) ); ?>"
+                  data-full-src="<?php echo esc_url( $image['large'][0] ); ?>" data-width="<?php echo esc_attr( $image['large'][1] ); ?>" data-height="<?php echo esc_attr( $image['large'][2] ); ?>">
+                  <img src="<?php echo esc_url( $image['image'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
+                </button>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </div>
-      </div>
       <?php endif; ?>
       <div class="bamboo-summary">
         <h1><?php echo esc_html( $product_title ); ?></h1>
@@ -71,7 +87,25 @@ $show_demo_gallery = ! $is_product || (
         <?php if ( $is_product ) : ?>
           <div class="bamboo-copy">
             <?php while ( have_posts() ) : the_post(); ?>
-              <?php the_content(); ?>
+              <?php
+              if ( $gallery_block ) {
+                  $remove_gallery_block = function ( $content ) use ( $gallery_block ) {
+                      $blocks = parse_blocks( $content );
+                      foreach ( $blocks as $index => $block ) {
+                          if ( $block === $gallery_block ) {
+                              unset( $blocks[ $index ] );
+                              return serialize_blocks( $blocks );
+                          }
+                      }
+                      return $content;
+                  };
+                  add_filter( 'the_content', $remove_gallery_block, 5 );
+              }
+              the_content();
+              if ( $gallery_block ) {
+                  remove_filter( 'the_content', $remove_gallery_block, 5 );
+              }
+              ?>
             <?php endwhile; ?>
           </div>
         <?php else : ?>

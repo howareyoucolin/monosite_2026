@@ -11,8 +11,10 @@
       if (!selected) return;
 
       const image = selected.querySelector("img");
-      mainPhoto.src = image.src;
       mainPhoto.alt = image.alt;
+      mainPhoto.width = Number(selected.dataset.width);
+      mainPhoto.height = Number(selected.dataset.height);
+      mainPhoto.src = selected.dataset.fullSrc;
       thumbnails.forEach((button) => button.setAttribute("aria-pressed", button === selected));
     });
 
