@@ -25,16 +25,16 @@ const catalogSection = document.querySelector(".catalog");
 if (catalogSection) {
   const cards = [...catalogSection.querySelectorAll("[data-categories]")];
   const tabList = catalogSection.querySelector("[role='tablist']");
-  const tabs = [...tabList.querySelectorAll("[data-catalog-tab]")];
+  const tabs = [...catalogSection.querySelectorAll("[data-catalog-tab]")];
   const panel = catalogSection.querySelector("[role='tabpanel']");
   const requestedCategory = params.get("category");
-  const category = ["tropical", "easy"].includes(requestedCategory) ? requestedCategory : "all";
+  const category = tabList && ["tropical", "easy"].includes(requestedCategory) ? requestedCategory : "all";
   const search = params.get("q")?.trim() ?? "";
   const searchWords = search ? search.toLowerCase().split(/\s+/) : [];
   const results = catalogSection.querySelector("[data-catalog-results]");
   const moreControls = catalogSection.querySelector("[data-catalog-more-controls]");
-  const moreCopy = moreControls.querySelector("[data-catalog-more-copy]");
-  const more = moreControls.querySelector("[data-catalog-more]");
+  const moreCopy = moreControls?.querySelector("[data-catalog-more-copy]");
+  const more = moreControls?.querySelector("[data-catalog-more]");
   const cartStatus = catalogSection.querySelector("[data-cart-status]");
   const previewCount = 8;
   let matching = [];
@@ -90,10 +90,9 @@ if (catalogSection) {
     if (!button) return;
 
     const card = button.closest(".plant-card");
-    const product = new URL(card.querySelector("a").href);
-    const size = product.searchParams.get("size");
-    const label = `${card.querySelector("h3").textContent}, ${size}-inch pot`;
-    const key = product.search;
+    const key = card.dataset.cartVariant ?? new URL(card.querySelector("a").href).search;
+    const size = new URLSearchParams(key).get("size");
+    const label = `${card.querySelector("h2, h3").textContent}, ${size}-inch pot`;
     const quantity = (cart.get(key)?.quantity ?? 0) + 1;
     cart.set(key, { label, quantity });
     try {
@@ -106,26 +105,21 @@ if (catalogSection) {
   });
 
   function showCards(expanded) {
-    const visible = new Set(expanded ? matching : matching.slice(0, previewCount));
+    const visible = new Set(expanded || !more ? matching : matching.slice(0, previewCount));
     cards.forEach((card) => { card.hidden = !visible.has(card); });
-    moreControls.hidden = matching.length <= previewCount;
-    moreCopy.hidden = expanded;
-    more.setAttribute("aria-expanded", expanded);
-    more.textContent = expanded ? "Show fewer plants" : "View More Plants";
+    if (more) {
+      moreControls.hidden = matching.length <= previewCount;
+      moreCopy.hidden = expanded;
+      more.setAttribute("aria-expanded", expanded);
+      more.textContent = expanded ? "Show fewer plants" : "View More Plants";
+    }
   }
 
-  function selectTab(tab) {
-    tabs.forEach((option) => {
-      option.setAttribute("aria-selected", option === tab);
-      option.tabIndex = option === tab ? 0 : -1;
-    });
-    panel.setAttribute("aria-labelledby", tab.id);
-
-    const collection = tab.dataset.catalogTab;
+  function filterCards(collection) {
     matching = cards.filter((card) => {
       const inCategory = category === "all" || card.dataset.categories.split(" ").includes(category);
       const inCollection = collection === "all" || card.dataset.collections?.split(" ").includes(collection);
-      const label = `${card.querySelector("h3").textContent} ${card.dataset.search}`.toLowerCase();
+      const label = `${card.querySelector("h2, h3").textContent} ${card.dataset.search}`.toLowerCase();
       return inCategory && inCollection && searchWords.every((word) => label.includes(word));
     });
 
@@ -138,12 +132,21 @@ if (catalogSection) {
     }
   }
 
-  tabList.addEventListener("click", (event) => {
+  function selectTab(tab) {
+    tabs.forEach((option) => {
+      option.setAttribute("aria-selected", option === tab);
+      option.tabIndex = option === tab ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", tab.id);
+    filterCards(tab.dataset.catalogTab);
+  }
+
+  tabList?.addEventListener("click", (event) => {
     const tab = event.target.closest("[data-catalog-tab]");
     if (tab) selectTab(tab);
   });
 
-  tabList.addEventListener("keydown", (event) => {
+  tabList?.addEventListener("keydown", (event) => {
     const current = tabs.indexOf(event.target);
     if (current === -1) return;
     const next = {
@@ -158,13 +161,14 @@ if (catalogSection) {
     tabs[next].focus();
   });
 
-  more.addEventListener("click", () => {
+  more?.addEventListener("click", () => {
     const expanded = more.getAttribute("aria-expanded") !== "true";
     showCards(expanded);
     if (expanded) matching[previewCount].querySelector("a").focus();
   });
 
-  selectTab(tabs[0]);
+  if (tabs.length) selectTab(tabs[0]);
+  else filterCards("all");
 }
 
 const inquiryForm = document.querySelector("[data-inquiry-form]");
@@ -175,6 +179,31 @@ if (inquiryForm) {
     inquiryForm.reset();
     inquiryStatus.textContent = "Demo complete. Your entries were cleared.";
   });
+}
+
+const requestedPlant = params.get("plant");
+const plantDetailTemplate = document.querySelector("#plant-detail-template");
+if (plantDetailTemplate && requestedPlant && requestedPlant !== "lucky-bamboo") {
+  document.querySelector("[data-bamboo-product]").replaceWith(plantDetailTemplate.content.cloneNode(true));
+  document.querySelector('meta[name="description"]').content = "Explore plant specifications and care information from EC World Trading.";
+}
+
+const bambooThumbnails = document.querySelector("[data-bamboo-thumbnails]");
+if (bambooThumbnails) {
+  const mainPhoto = document.querySelector("#bamboo-main-photo");
+  const thumbnails = bambooThumbnails.querySelectorAll("button");
+
+  bambooThumbnails.addEventListener("click", (event) => {
+    const selected = event.target.closest("button");
+    if (!selected) return;
+
+    const image = selected.querySelector("img");
+    mainPhoto.src = image.src;
+    mainPhoto.alt = image.alt;
+    thumbnails.forEach((button) => button.setAttribute("aria-pressed", button === selected));
+  });
+
+  bambooThumbnails.hidden = false;
 }
 
 const product = document.querySelector("[data-product]");
@@ -271,7 +300,6 @@ if (product) {
     }],
   ]);
 
-  const requestedPlant = params.get("plant");
   const plant = catalog.get(requestedPlant) ?? catalog.get("monstera");
   const requestedSize = Number(params.get("size"));
   const initialSize = plant.sizes.includes(requestedSize) ? requestedSize : plant.defaultSize;

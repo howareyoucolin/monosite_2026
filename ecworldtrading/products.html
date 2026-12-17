@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse wholesale houseplants and tropical foliage from EC World Trading.">
+  <title>All Plants | EC World Trading</title>
+  <link rel="stylesheet" href="styles.css?v=59">
+  <script src="site.js?v=31" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-wordmark" href="index.html" aria-label="EC World Trading home">
+        <span class="header-emblem" aria-hidden="true"></span>
+        <span class="header-wordmark-text">
+          <span>EC World</span>
+          <span>Trading</span>
+        </span>
+      </a>
+      <form class="header-search" role="search" action="products.html">
+        <input type="search" name="q" aria-label="Search plants" placeholder="Search plants…" data-plant-search>
+        <button type="submit" aria-label="Submit plant search"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <div class="header-actions">
+        <details name="header-action">
+          <summary class="header-login">
+            <span class="account-icon" aria-hidden="true"></span>
+            <span class="account-label">
+              <span>Sign in</span>
+              <strong>Account</strong>
+            </span>
+          </summary>
+          <div class="header-panel">
+            <strong>Trade account</strong>
+            <p>Wholesale sign-in opens with the trade portal.</p>
+            <a href="index.html#wholesale">About wholesale access</a>
+          </div>
+        </details>
+        <details name="header-action">
+          <summary class="header-cart" aria-label="Shopping cart, 0 items">
+            <span class="cart-symbol" aria-hidden="true"><span class="cart-icon"></span></span>
+            <span class="cart-count" aria-hidden="true">0</span>
+          </summary>
+          <div class="header-panel">
+            <strong data-cart-heading>Your cart is empty</strong>
+            <ul class="cart-items" data-cart-items hidden></ul>
+            <a href="products.html">Browse plants</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">All Plants</a>
+      <a href="index.html#intro-title">About Us</a>
+      <a href="index.html#wholesale">Wholesale Inquiry</a>
+      <a href="mailto:info@ecworldtrading.com">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="shell catalog products-catalog" id="main">
+    <aside class="products-sidebar" aria-labelledby="categories-title">
+      <h2 id="categories-title">Categories</h2>
+      <ul class="category-tree">
+        <li><span class="category-label category-current">All Plants <span class="category-count">(53)</span></span></li>
+        <li>
+          <span class="category-label">Tropical Plants <span class="category-count">(17)</span></span>
+          <ul>
+            <li><span class="category-label">Tropical Foliage <span class="category-count">(7)</span></span></li>
+            <li><span class="category-label">Flowering Plants <span class="category-count">(4)</span></span></li>
+            <li><span class="category-label">Ferns <span class="category-count">(3)</span></span></li>
+            <li><span class="category-label">Money Trees <span class="category-count">(3)</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <span class="category-label">Easy-Care Plants <span class="category-count">(13)</span></span>
+          <ul>
+            <li><span class="category-label">Upright Plants <span class="category-count">(4)</span></span></li>
+            <li><span class="category-label">Trailing &amp; Arching Plants <span class="category-count">(4)</span></span></li>
+            <li><span class="category-label">Low-Light Plants <span class="category-count">(3)</span></span></li>
+            <li><span class="category-label">Succulents <span class="category-count">(2)</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <span class="category-label">Lucky Bamboo <span class="category-count">(10)</span></span>
+          <ul>
+            <li><span class="category-label">Straight Bamboo <span class="category-count">(3)</span></span></li>
+            <li><span class="category-label">Curly Bamboo <span class="category-count">(2)</span></span></li>
+            <li><span class="category-label">Tier Bamboo <span class="category-count">(3)</span></span></li>
+            <li><span class="category-label">Potted Bamboo <span class="category-count">(2)</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <span class="category-label">Planters &amp; Vases <span class="category-count">(8)</span></span>
+          <ul>
+            <li><span class="category-label">Ceramic Planters <span class="category-count">(3)</span></span></li>
+            <li><span class="category-label">Glass Vases <span class="category-count">(2)</span></span></li>
+            <li><span class="category-label">Nursery Pots <span class="category-count">(2)</span></span></li>
+            <li><span class="category-label">Saucers &amp; Trays <span class="category-count">(1)</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <span class="category-label">Plant Supplies <span class="category-count">(5)</span></span>
+          <ul>
+            <li><span class="category-label">Potting Mix <span class="category-count">(2)</span></span></li>
+            <li><span class="category-label">Plant Fertilizer <span class="category-count">(2)</span></span></li>
+            <li><span class="category-label">Stones &amp; Pebbles <span class="category-count">(1)</span></span></li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+    <section class="products-list" aria-labelledby="products-title">
+      <div class="products-list-heading">
+        <h1 id="products-title">All Plants</h1>
+        <div class="products-pagination" aria-hidden="true">
+          <span class="page-muted">‹</span><span class="page-current">1</span><span>2</span><span>3</span><span>›</span>
+        </div>
+      </div>
+      <p class="catalog-results" role="status" data-catalog-results hidden></p>
+      <p class="catalog-results" data-pricing-preview hidden>Sample wholesale prices</p>
+      <p class="cart-status" role="status" data-cart-status></p>
+      <div class="plant-grid">
+        <article class="plant-card" data-cart-variant="?plant=monstera&amp;size=4" data-search="4″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/monstera-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Monstera</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$8.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Monstera, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=pothos&amp;size=4" data-search="4″ grow pot Epipremnum aureum Trailing vines with gold-flecked, heart-shaped leaves." data-categories="tropical foliage easy trailing">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/pothos-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Golden Pothos</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$5.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Golden Pothos, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=zz&amp;size=4" data-search="4″ grow pot Zamioculcas zamiifolia Upright stems lined with glossy oval leaflets." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/zz-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>ZZ Plant</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$7.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: ZZ Plant, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=snake&amp;size=4" data-search="4″ grow pot Dracaena trifasciata Tall, striped leaves with an upright silhouette." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/snake-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Snake Plant</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$6.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Snake Plant, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=rubber-plant&amp;size=4" data-search="4″ grow pot Ficus elastica Burgundy Dark, glossy leaves." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/rubber-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Rubber Plant</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$8.00">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Rubber Plant, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=spider-plant&amp;size=4" data-search="4″ grow pot Chlorophytum comosum Vittatum Striped, arching leaves." data-categories="easy trailing">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/spider-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Spider Plant</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$5.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Spider Plant, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=peace-lily&amp;size=4" data-search="4″ grow pot Spathiphyllum Dark green leaves with white spathes." data-categories="tropical flowering">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/peace-lily-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Peace Lily</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$8.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Peace Lily, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=bird-nest-fern&amp;size=4" data-search="4″ grow pot Asplenium nidus Wavy, bright green fronds." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/bird-nest-fern-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Bird’s Nest Fern</h2>
+              <span class="product-card-size">4″ pot</span>
+              <p class="card-price" data-sample-price="$7.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Bird’s Nest Fern, 4-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=monstera&amp;size=6" data-search="6″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/monstera-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Monstera</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$14.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Monstera, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=pothos&amp;size=6" data-search="6″ grow pot Epipremnum aureum Trailing vines with gold-flecked, heart-shaped leaves." data-categories="tropical foliage easy trailing">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/pothos-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Golden Pothos</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$9.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Golden Pothos, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=zz&amp;size=6" data-search="6″ grow pot Zamioculcas zamiifolia Upright stems lined with glossy oval leaflets." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/zz-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>ZZ Plant</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$13.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: ZZ Plant, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=snake&amp;size=6" data-search="6″ grow pot Dracaena trifasciata Tall, striped leaves with an upright silhouette." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/snake-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Snake Plant</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$11.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Snake Plant, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=rubber-plant&amp;size=6" data-search="6″ grow pot Ficus elastica Burgundy Dark, glossy leaves." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/rubber-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Rubber Plant</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$14.00">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Rubber Plant, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=spider-plant&amp;size=6" data-search="6″ grow pot Chlorophytum comosum Vittatum Striped, arching leaves." data-categories="easy trailing">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/spider-plant-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Spider Plant</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$10.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Spider Plant, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=peace-lily&amp;size=6" data-search="6″ grow pot Spathiphyllum Dark green leaves with white spathes." data-categories="tropical flowering">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/peace-lily-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Peace Lily</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$15.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Peace Lily, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=bird-nest-fern&amp;size=6" data-search="6″ grow pot Asplenium nidus Wavy, bright green fronds." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/bird-nest-fern-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Bird’s Nest Fern</h2>
+              <span class="product-card-size">6″ pot</span>
+              <p class="card-price" data-sample-price="$13.75">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Bird’s Nest Fern, 6-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=monstera&amp;size=8" data-search="8″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical foliage">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/monstera-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Monstera</h2>
+              <span class="product-card-size">8″ pot</span>
+              <p class="card-price" data-sample-price="$22.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Monstera, 8-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=pothos&amp;size=8" data-search="8″ grow pot Epipremnum aureum Trailing vines with gold-flecked, heart-shaped leaves." data-categories="tropical foliage easy trailing">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/pothos-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Golden Pothos</h2>
+              <span class="product-card-size">8″ pot</span>
+              <p class="card-price" data-sample-price="$16.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Golden Pothos, 8-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=zz&amp;size=8" data-search="8″ grow pot Zamioculcas zamiifolia Upright stems lined with glossy oval leaflets." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/zz-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>ZZ Plant</h2>
+              <span class="product-card-size">8″ pot</span>
+              <p class="card-price" data-sample-price="$21.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: ZZ Plant, 8-inch pot">Add to Cart</button>
+        </article>
+        <article class="plant-card" data-cart-variant="?plant=snake&amp;size=8" data-search="8″ grow pot Dracaena trifasciata Tall, striped leaves with an upright silhouette." data-categories="easy upright">
+          <a href="single.html">
+            <div class="card-photo">
+              <img src="assets/images/snake-cutout.webp" alt="" width="720" height="720" loading="lazy">
+            </div>
+            <div class="card-copy">
+              <h2>Snake Plant</h2>
+              <span class="product-card-size">8″ pot</span>
+              <p class="card-price" data-sample-price="$18.50">Sign in for pricing</p>
+            </div>
+          </a>
+          <button class="card-cart" type="button" data-add-to-cart aria-label="Add to Cart: Snake Plant, 8-inch pot">Add to Cart</button>
+        </article>
+      </div>
+      <div class="products-pagination products-pagination-bottom" aria-hidden="true">
+        <span class="page-muted">‹</span><span class="page-current">1</span><span>2</span><span>3</span><span>›</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="shell footer-inner">
+      <div class="footer-contact">
+        <a class="footer-wordmark" href="index.html">E.C. World Trading Corporation</a>
+        <address class="footer-address">
+          <span>55 Onderdonk Ave, Ridgewood, NY 11385</span>
+          <span>Phone <a href="tel:+17188211369">718-821-1369</a></span>
+          <span>Fax 718-821-1311</span>
+          <a href="mailto:info@ecworldtrading.com">info@ecworldtrading.com</a>
+        </address>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="products.html" aria-current="page">All Plants</a>
+        <a href="index.html#intro-title">About Us</a>
+        <a href="index.html#wholesale">Wholesale Inquiry</a>
+        <a href="mailto:info@ecworldtrading.com">Contact Us</a>
+      </nav>
+      <p class="footer-copyright">© 2026 EC World Trading</p>
+    </div>
+  </footer>
+</body>
+</html>
