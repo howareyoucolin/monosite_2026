@@ -1,6 +1,19 @@
 <?php
 
 add_action( 'init', function () {
+    // Registered before the post type so /products/category/… matches ahead of the product URL rules.
+    register_taxonomy( 'ecwt_product_category', array( 'ecwt_product' ), array(
+        'labels' => array(
+            'name'          => 'Product Categories',
+            'singular_name' => 'Product Category',
+        ),
+        'hierarchical'      => true,
+        'public'            => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => array( 'slug' => 'products/category', 'with_front' => false, 'hierarchical' => true ),
+    ) );
+
     register_post_type( 'ecwt_product', array(
         'labels' => array(
             'name'          => 'Products',
@@ -12,22 +25,11 @@ add_action( 'init', function () {
         'public'       => true,
         'show_in_rest' => true,
         'menu_icon'    => 'dashicons-products',
-        'rewrite'      => array( 'slug' => 'products' ),
+        'has_archive'  => true,
+        'rewrite'      => array( 'slug' => 'products', 'with_front' => false ),
         'supports'     => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
     ) );
     remove_post_type_support( 'ecwt_product', 'autosave' );
-
-    register_taxonomy( 'ecwt_product_category', array( 'ecwt_product' ), array(
-        'labels' => array(
-            'name'          => 'Product Categories',
-            'singular_name' => 'Product Category',
-        ),
-        'hierarchical'      => true,
-        'public'            => false,
-        'show_ui'           => true,
-        'show_admin_column' => true,
-        'show_in_rest'      => true,
-    ) );
 } );
 
 add_action( 'enqueue_block_editor_assets', function () {

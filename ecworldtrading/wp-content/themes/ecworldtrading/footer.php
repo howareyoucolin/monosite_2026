@@ -10,7 +10,7 @@
                 </address>
             </div>
             <nav class="footer-nav" aria-label="<?php esc_attr_e( 'Footer navigation', 'ecworldtrading' ); ?>">
-                <a href="<?php echo esc_url( ecworldtrading_published_url( 'products' ) ?: home_url( '/#plants' ) ); ?>">All Plants</a>
+                <a href="<?php echo esc_url( ecworldtrading_products_url() ); ?>"<?php if ( ecworldtrading_is_catalog() ) : ?> aria-current="page"<?php endif; ?>>All Plants</a>
                 <a href="<?php echo esc_url( ecworldtrading_published_url( 'about-us' ) ?: home_url( '/#intro-title' ) ); ?>">About Us</a>
                 <a href="<?php echo esc_url( home_url( '/#wholesale' ) ); ?>">Wholesale Inquiry</a>
                 <a href="<?php echo esc_url( ecworldtrading_published_url( 'contact' ) ?: 'mailto:info@ecworldtrading.com' ); ?>">Contact Us</a>

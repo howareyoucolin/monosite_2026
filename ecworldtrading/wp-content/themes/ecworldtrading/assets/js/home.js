@@ -20,66 +20,8 @@
     const moreControls = catalogSection.querySelector("[data-catalog-more-controls]");
     const moreCopy = moreControls?.querySelector("[data-catalog-more-copy]");
     const more = moreControls?.querySelector("[data-catalog-more]");
-    const cartStatus = catalogSection.querySelector("[data-cart-status]");
     const previewCount = 8;
     let matching = [];
-
-    const cartKey = "ecworld-demo-cart";
-    const cartSummary = document.querySelector(".header-cart");
-    const cartCount = cartSummary.querySelector(".cart-count");
-    const cartHeading = document.querySelector("[data-cart-heading]");
-    const cartList = document.querySelector("[data-cart-items]");
-    let cart = new Map();
-
-    function renderCart() {
-      let count = 0;
-      const lines = [];
-      for (const { label, quantity } of cart.values()) {
-        count += quantity;
-        const line = document.createElement("li");
-        line.textContent = `${label} × ${quantity}`;
-        lines.push(line);
-      }
-      cartCount.textContent = count;
-      cartSummary.setAttribute("aria-label", `Shopping cart, ${count} ${count === 1 ? "item" : "items"}`);
-      cartHeading.textContent = count ? "Your cart" : "Your cart is empty";
-      cartList.replaceChildren(...lines);
-      cartList.hidden = count === 0;
-    }
-
-    function loadCart() {
-      try {
-        cart = new Map(JSON.parse(sessionStorage.getItem(cartKey) ?? "[]"));
-      } catch {
-        // The demo can still keep cart items in memory for the current page.
-      }
-      renderCart();
-    }
-
-    loadCart();
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) loadCart();
-    });
-
-    if (search) document.querySelector("[data-plant-search]").value = search;
-
-    catalogSection.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-add-to-cart]");
-      if (!button || button.disabled) return;
-
-      const card = button.closest(".plant-card");
-      const key = `product:${card.dataset.productId}`;
-      const label = card.querySelector("h3").textContent;
-      const quantity = (cart.get(key)?.quantity ?? 0) + 1;
-      cart.set(key, { label, quantity });
-      try {
-        sessionStorage.setItem(cartKey, JSON.stringify([...cart]));
-      } catch {
-        // The current page still has the cart in memory.
-      }
-      renderCart();
-      cartStatus.textContent = `${label} added to cart. Quantity ${quantity}.`;
-    });
 
     function showCards(expanded) {
       const visible = new Set(expanded || !more ? matching : matching.slice(0, previewCount));

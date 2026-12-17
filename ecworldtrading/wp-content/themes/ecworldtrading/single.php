@@ -40,7 +40,7 @@ if ( $show_demo_gallery ) {
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="<?php echo esc_url( ecworldtrading_published_url( 'products' ) ?: home_url( '/#plants' ) ); ?>">All Plants</a>
+      <a href="<?php echo esc_url( ecworldtrading_products_url() ); ?>">All Plants</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page"><?php echo esc_html( $product_title ); ?></span>
     </nav>

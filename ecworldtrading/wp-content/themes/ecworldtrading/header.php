@@ -1,6 +1,9 @@
 <?php
+$products_url = ecworldtrading_products_url();
+// Plain permalinks put the archive in the query string (?post_type=ecwt_product); a GET form drops that, so resend it as fields.
+wp_parse_str( (string) wp_parse_url( $products_url, PHP_URL_QUERY ), $search_fields );
 $pages = array(
-    'products'          => array( 'label' => __( 'All Plants', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'products' ) ?: home_url( '/#plants' ) ),
+    'products'          => array( 'label' => __( 'All Plants', 'ecworldtrading' ), 'url' => ecworldtrading_products_url(), 'current' => ecworldtrading_is_catalog() ),
     'about-us'          => array( 'label' => __( 'About Us', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'about-us' ) ?: home_url( '/#intro-title' ) ),
     'wholesale-inquiry' => array( 'label' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'url' => home_url( '/#wholesale' ) ),
     'contact'           => array( 'label' => __( 'Contact Us', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'contact' ) ?: 'mailto:info@ecworldtrading.com' ),
@@ -25,8 +28,11 @@ $pages = array(
                     <span>Trading</span>
                 </span>
             </a>
-            <form class="header-search" role="search" method="get" action="<?php echo esc_url( home_url( '/#plants' ) ); ?>">
-                <input type="search" name="q" data-plant-search aria-label="<?php esc_attr_e( 'Search plants', 'ecworldtrading' ); ?>" placeholder="<?php esc_attr_e( 'Search plants…', 'ecworldtrading' ); ?>">
+            <form class="header-search" role="search" method="get" action="<?php echo esc_url( strtok( $products_url, '?' ) ); ?>">
+                <?php foreach ( $search_fields as $name => $value ) : ?>
+                    <input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
+                <?php endforeach; ?>
+                <input type="search" name="q" value="<?php echo esc_attr( ecworldtrading_catalog_request()['search'] ); ?>" data-plant-search aria-label="<?php esc_attr_e( 'Search plants', 'ecworldtrading' ); ?>" placeholder="<?php esc_attr_e( 'Search plants…', 'ecworldtrading' ); ?>">
                 <button type="submit" aria-label="<?php esc_attr_e( 'Submit plant search', 'ecworldtrading' ); ?>">
                     <span class="search-icon" aria-hidden="true"></span>
                 </button>
@@ -75,7 +81,7 @@ $pages = array(
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php if ( is_front_page() ) : ?> aria-current="page"<?php endif; ?>><?php esc_html_e( 'Home', 'ecworldtrading' ); ?></a></li>
                     <?php foreach ( $pages as $destination ) : ?>
                         <li>
-                            <a href="<?php echo esc_url( $destination['url'] ); ?>"><?php echo esc_html( $destination['label'] ); ?></a>
+                            <a href="<?php echo esc_url( $destination['url'] ); ?>"<?php if ( ! empty( $destination['current'] ) ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $destination['label'] ); ?></a>
                         </li>
                     <?php endforeach; ?>
                 </ul>
