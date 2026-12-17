@@ -7,6 +7,7 @@
     "stop": "docker compose down",
     "logs": "docker compose logs -f wordpress",
     "wp": "docker compose run --rm wpcli",
+    "seed:products": "docker compose run --rm -T wpcli eval-file - < seed-demo-products.php",
     "deploy": "bash ./deploy.sh",
     "deploy:dry": "bash ./deploy.sh --dry-run"
   }
