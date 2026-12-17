@@ -14,7 +14,7 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
 if ( ! ecwt_product_details_table_exists() ) {
-    WP_CLI::error( 'Run cz_postmeta.sql on the local WordPress database before seeding products.' );
+    WP_CLI::error( 'Run sql/cz_postmeta.sql on the local WordPress database before seeding products.' );
 }
 
 $products = array(

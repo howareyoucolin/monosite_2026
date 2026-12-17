@@ -6,7 +6,7 @@
 .home-hero {
   --hero-shade: linear-gradient(90deg, #142e22d4, #142e22a8 52%, #142e2252);
   padding-block: clamp(34px, 4vw, 60px);
-  background: var(--hero-shade), #142e22 url("assets/images/greenhouse.jpg") center 55% / cover no-repeat;
+  background: var(--hero-shade), #142e22 url("../images/greenhouse.jpg") center 55% / cover no-repeat;
 }
 .home-intro {
   display: grid;

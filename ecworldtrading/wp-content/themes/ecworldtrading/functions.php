@@ -8,16 +8,16 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
     $version = wp_get_theme()->get( 'Version' );
-    wp_enqueue_style( 'ecworldtrading', get_stylesheet_uri(), array(), $version );
+    wp_enqueue_style( 'ecworldtrading', get_theme_file_uri( 'assets/css/base.css' ), array(), $version );
 
     if ( is_front_page() ) {
-        wp_enqueue_style( 'ecworldtrading-home', get_theme_file_uri( 'home.css' ), array( 'ecworldtrading' ), $version );
-        wp_enqueue_script( 'ecworldtrading-home', get_theme_file_uri( 'home.js' ), array(), $version, true );
+        wp_enqueue_style( 'ecworldtrading-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'ecworldtrading' ), $version );
+        wp_enqueue_script( 'ecworldtrading-home', get_theme_file_uri( 'assets/js/home.js' ), array(), $version, true );
     }
 
     if ( is_singular( array( 'post', 'ecwt_product' ) ) ) {
-        wp_enqueue_style( 'ecworldtrading-single', get_theme_file_uri( 'single.css' ), array( 'ecworldtrading' ), $version );
-        wp_enqueue_script( 'ecworldtrading-single', get_theme_file_uri( 'single.js' ), array(), $version, true );
+        wp_enqueue_style( 'ecworldtrading-single', get_theme_file_uri( 'assets/css/single.css' ), array( 'ecworldtrading' ), $version );
+        wp_enqueue_script( 'ecworldtrading-single', get_theme_file_uri( 'assets/js/single.js' ), array(), $version, true );
     }
 } );
 
