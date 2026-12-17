@@ -16,6 +16,14 @@
       "remoteDir": "/home/ssh-user/example.com",
       "port": 22
     },
+    "ecworldtrading": {
+      "sourceDir": "wp-content/themes",
+      "transport": "rsync",
+      "user": "",
+      "host": "",
+      "remoteDir": "",
+      "port": 22
+    },
     "lexington116": {
       "sourceDir": "wp-content/themes",
       "transport": "rsync",

@@ -1,0 +1,79 @@
+name: ecworldtrading
+
+x-wordpress-environment: &wordpress-environment
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: ecworldtrading
+  WORDPRESS_DB_USER: ecworldtrading
+  WORDPRESS_DB_PASSWORD: ecworldtrading
+  WORDPRESS_TABLE_PREFIX: wp_
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'WP_HOME', 'http://localhost:8400' );
+    define( 'WP_SITEURL', 'http://localhost:8400' );
+    define( 'WP_DEFAULT_THEME', 'ecworldtrading' );
+    define( 'FS_METHOD', 'direct' );
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ecworldtrading
+      MARIADB_USER: ecworldtrading
+      MARIADB_PASSWORD: ecworldtrading
+      MARIADB_ROOT_PASSWORD: root
+    ports:
+      - "127.0.0.1:8401:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8400:80"
+    environment:
+      <<: *wordpress-environment
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - wp-core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8402:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: ecworldtrading
+      PMA_PASSWORD: ecworldtrading
+
+  wpcli:
+    image: wordpress:cli-php8.2
+    profiles: ["cli"]
+    depends_on:
+      wordpress:
+        condition: service_started
+    user: "33:33"
+    environment: *wordpress-environment
+    volumes:
+      - wp-core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
+    entrypoint: ["wp"]
+    command: ["--info"]
+
+volumes:
+  wp-core:
+  db-data:

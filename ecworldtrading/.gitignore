@@ -1,0 +1,5 @@
+.env
+backups/
+wp-content/plugins/
+wp-content/upgrade/
+wp-content/uploads/

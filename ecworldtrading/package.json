@@ -1,0 +1,13 @@
+{
+  "name": "ecworldtrading",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose up --build",
+    "start": "docker compose up -d --build",
+    "stop": "docker compose down",
+    "logs": "docker compose logs -f wordpress",
+    "wp": "docker compose run --rm wpcli",
+    "deploy": "bash ./deploy.sh",
+    "deploy:dry": "bash ./deploy.sh --dry-run"
+  }
+}
