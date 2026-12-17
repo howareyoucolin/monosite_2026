@@ -2,8 +2,10 @@
 
 add_action( 'after_setup_theme', function () {
     add_theme_support( 'title-tag' );
-    add_theme_support( 'post-thumbnails', array( 'ecwt_product' ) );
+    add_theme_support( 'post-thumbnails', array( 'ecwt_product', 'page' ) );
     register_nav_menu( 'primary', __( 'Main navigation', 'ecworldtrading' ) );
+    // The About template shows the page excerpt as the lead under the title.
+    add_post_type_support( 'page', 'excerpt' );
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -21,6 +23,16 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_enqueue_script( 'ecworldtrading-home', get_theme_file_uri( 'assets/js/home.js' ), array(), $version, true );
     }
 
+    $virtual_page = ecworldtrading_virtual_page();
+    if ( is_page_template( 'page-about.php' ) || $virtual_page ) {
+        wp_enqueue_style( 'ecworldtrading-pages', get_theme_file_uri( 'assets/css/pages.css' ), array( 'ecworldtrading' ), $version );
+    }
+
+    if ( is_front_page() || 'wholesale-inquiry' === $virtual_page ) {
+        wp_enqueue_style( 'ecworldtrading-inquiry', get_theme_file_uri( 'assets/css/inquiry.css' ), array( 'ecworldtrading' ), $version );
+        wp_enqueue_script( 'ecworldtrading-inquiry', get_theme_file_uri( 'assets/js/inquiry.js' ), array(), $version, true );
+    }
+
     if ( $is_catalog ) {
         wp_enqueue_style( 'ecworldtrading-products', get_theme_file_uri( 'assets/css/products.css' ), array( 'ecworldtrading-catalog' ), $version );
     }
@@ -28,6 +40,90 @@ add_action( 'wp_enqueue_scripts', function () {
     if ( is_singular( array( 'post', 'ecwt_product' ) ) ) {
         wp_enqueue_style( 'ecworldtrading-single', get_theme_file_uri( 'assets/css/single.css' ), array( 'ecworldtrading' ), $version );
         wp_enqueue_script( 'ecworldtrading-single', get_theme_file_uri( 'assets/js/single.js' ), array(), $version, true );
+    }
+} );
+
+/**
+ * Pages the theme serves itself, with no page to create in wp-admin: slug => title and template.
+ * Each gets the URL /<slug>/ (or /?ecwt_page=<slug> with plain permalinks).
+ */
+function ecworldtrading_virtual_pages() {
+    return array(
+        'contact'           => array( 'title' => __( 'Contact Us', 'ecworldtrading' ), 'template' => 'pages/contact.php' ),
+        'wholesale-inquiry' => array( 'title' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'template' => 'pages/wholesale-inquiry.php' ),
+    );
+}
+
+/** The virtual page being viewed, or '' on any other request. */
+function ecworldtrading_virtual_page() {
+    $slug = get_query_var( 'ecwt_page' );
+    return is_string( $slug ) && isset( ecworldtrading_virtual_pages()[ $slug ] ) ? $slug : '';
+}
+
+function ecworldtrading_page_url( $slug ) {
+    return get_option( 'permalink_structure' )
+        ? home_url( user_trailingslashit( $slug ) )
+        : add_query_arg( 'ecwt_page', $slug, home_url( '/' ) );
+}
+
+add_filter( 'query_vars', function ( $vars ) {
+    $vars[] = 'ecwt_page';
+    return $vars;
+} );
+
+add_action( 'init', function () {
+    foreach ( array_keys( ecworldtrading_virtual_pages() ) as $slug ) {
+        add_rewrite_rule( '^' . preg_quote( $slug, '#' ) . '/?$', 'index.php?ecwt_page=' . $slug, 'top' );
+    }
+} );
+
+// Rewrite rules are cached in the database: rebuild them once if a virtual page's rule is missing
+// (after a deploy or a theme switch), so nobody has to re-save Settings → Permalinks.
+add_action( 'init', function () {
+    $rules = get_option( 'rewrite_rules' );
+    if ( ! get_option( 'permalink_structure' ) || ! is_array( $rules ) ) {
+        return;
+    }
+    foreach ( array_keys( ecworldtrading_virtual_pages() ) as $slug ) {
+        if ( ! isset( $rules[ '^' . preg_quote( $slug, '#' ) . '/?$' ] ) ) {
+            flush_rewrite_rules( false );
+            return;
+        }
+    }
+}, 99 );
+
+// A virtual page is neither the blog home nor a 404, and needs no posts from the database.
+add_action( 'parse_query', function ( $query ) {
+    if ( $query->is_main_query() && ecworldtrading_virtual_page() ) {
+        $query->is_home = false;
+    }
+} );
+add_filter( 'posts_pre_query', function ( $posts, $query ) {
+    return $query->is_main_query() && ecworldtrading_virtual_page() ? array() : $posts;
+}, 10, 2 );
+add_filter( 'pre_handle_404', function ( $handled ) {
+    return ecworldtrading_virtual_page() ? true : $handled;
+} );
+add_filter( 'template_include', function ( $template ) {
+    $slug = ecworldtrading_virtual_page();
+    return $slug ? ( locate_template( ecworldtrading_virtual_pages()[ $slug ]['template'] ) ?: $template ) : $template;
+} );
+add_filter( 'document_title_parts', function ( $parts ) {
+    $slug = ecworldtrading_virtual_page();
+    if ( $slug ) {
+        $parts['title'] = ecworldtrading_virtual_pages()[ $slug ]['title'];
+    }
+    return $parts;
+} );
+add_filter( 'body_class', function ( $classes ) {
+    $slug = ecworldtrading_virtual_page();
+    return $slug ? array_merge( $classes, array( 'virtual-page', 'virtual-page-' . $slug ) ) : $classes;
+} );
+add_action( 'template_redirect', function () {
+    $slug = ecworldtrading_virtual_page();
+    if ( $slug && isset( $_GET['ecwt_page'] ) && get_option( 'permalink_structure' ) ) {
+        wp_safe_redirect( ecworldtrading_page_url( $slug ), 301 );
+        exit;
     }
 } );
 

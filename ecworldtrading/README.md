@@ -25,6 +25,16 @@ npm run deploy
 
 The deploy script previews and uploads theme files. Activate the theme from **Appearance → Themes** on the hosted site.
 
+## About Us page
+
+Create a page with the slug `about-us` and choose the **About** template. The header and footer link to it once it is published. The page's editor content is the main text. The page's featured image, meant to be a warehouse photo, appears beside it, and its caption appears below the image. The page excerpt, set in the page sidebar, appears under the title. The category links and the wholesale call to action come from the template and the catalog.
+
+## Pages served by the theme
+
+Contact Us (`/contact/`) and Wholesale Inquiry (`/wholesale-inquiry/`) need no page in wp-admin. The theme registers their URLs and renders `pages/contact.php` and `pages/wholesale-inquiry.php`. Edit their text in those files. To add another page like these, add an entry to `ecworldtrading_virtual_pages()` in `functions.php` and create its template under `pages/`. If the URL rules are missing after a deploy, the theme rebuilds them on the next request.
+
+The wholesale inquiry form is shared by the home page and the Wholesale Inquiry page through `template-parts/wholesale-form.php`. The Work with us card is shared by About and Contact through `template-parts/work-with-us.php`.
+
 ## Products
 
 WordPress loads `wp-content/mu-plugins/ecworldtrading-products.php` automatically. Copy the loader and the entire `ecworldtrading-products/` folder into `wp-content/mu-plugins/` on the host. Save **Settings → Permalinks** once if the site uses pretty URLs. The theme deploy covers the theme files.
@@ -33,7 +43,7 @@ Manage products and nested categories under **Products** in WordPress. Use the e
 Use the **Images** tab in the product editor sidebar to add, drag to reorder, and remove product images. The first row is the featured image. Removing every row also clears the featured image. The product page displays each attachment only once.
 The All Plants page lives at `/products/`. Each category has its own page at `/products/category/<parent>/<child>/`, and that page includes products from its child categories. Each page lists 20 products, newest first. The header search sends its text as `?q=`, which works on any catalog page. Old `?category=` links redirect to the category's page.
 The site needs **Settings → Permalinks → Post name**. After you deploy the updated plugin, save that screen once so the new URLs resolve.
-Use the **Homepage** checkbox in the product editor to include a product in Featured Plants. New Arrivals shows the latest eight published products.
+Use the **Homepage** checkbox in the product editor to include a product in Featured Plants. Featured Plants shows the eight newest products with that box ticked. New Arrivals shows the eight newest published products.
 
 Import `sql/cz_postmeta.sql` into the WordPress database through phpMyAdmin before editing prices or item numbers. The custom table is always named `cz_postmeta`. If your host uses a different WordPress table prefix, adjust the references to `wp_posts` and `wp_postmeta` in the SQL file for that host.
 If the table already exists and lacks the `product_images` column, run `sql/cz_postmeta_images.sql` once before using the Images tab.

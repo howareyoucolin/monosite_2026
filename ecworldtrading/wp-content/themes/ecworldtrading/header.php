@@ -4,9 +4,9 @@ $products_url = ecworldtrading_products_url();
 wp_parse_str( (string) wp_parse_url( $products_url, PHP_URL_QUERY ), $search_fields );
 $pages = array(
     'products'          => array( 'label' => __( 'All Plants', 'ecworldtrading' ), 'url' => ecworldtrading_products_url(), 'current' => ecworldtrading_is_catalog() ),
-    'about-us'          => array( 'label' => __( 'About Us', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'about-us' ) ?: home_url( '/#intro-title' ) ),
-    'wholesale-inquiry' => array( 'label' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'url' => home_url( '/#wholesale' ) ),
-    'contact'           => array( 'label' => __( 'Contact Us', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'contact' ) ?: 'mailto:info@ecworldtrading.com' ),
+    'about-us'          => array( 'label' => __( 'About Us', 'ecworldtrading' ), 'url' => ecworldtrading_published_url( 'about-us' ) ?: home_url( '/#intro-title' ), 'current' => is_page( 'about-us' ) ),
+    'wholesale-inquiry' => array( 'label' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'url' => ecworldtrading_page_url( 'wholesale-inquiry' ), 'current' => 'wholesale-inquiry' === ecworldtrading_virtual_page() ),
+    'contact'           => array( 'label' => __( 'Contact Us', 'ecworldtrading' ), 'url' => ecworldtrading_page_url( 'contact' ), 'current' => 'contact' === ecworldtrading_virtual_page() ),
 );
 ?>
 <!doctype html>

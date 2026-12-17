@@ -70,30 +70,12 @@ if ( '' !== $search ) {
 
       <?php if ( have_posts() ) : ?>
         <div class="plant-grid">
-          <?php while ( have_posts() ) : the_post(); ?>
-            <?php
-            $product_id = get_the_ID();
-            $title = get_the_title();
-            $has_price = isset( $prices[ $product_id ] );
-            $price_label = $has_price
-                ? '$' . number_format_i18n( (float) $prices[ $product_id ], 2 )
-                : __( 'Price on request', 'ecworldtrading' );
-            ?>
-            <article class="plant-card" data-product-id="<?php echo esc_attr( $product_id ); ?>">
-              <a href="<?php the_permalink(); ?>">
-                <div class="card-photo">
-                  <?php if ( has_post_thumbnail() ) : ?>
-                    <?php the_post_thumbnail( 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
-                  <?php endif; ?>
-                </div>
-                <div class="card-copy">
-                  <h2><?php echo esc_html( $title ); ?></h2>
-                  <p class="card-price"><?php echo esc_html( $price_label ); ?></p>
-                </div>
-              </a>
-              <button class="card-cart" type="button" data-add-to-cart aria-label="<?php echo esc_attr( sprintf( 'Add to Cart: %s', $title ) ); ?>"<?php disabled( ! $has_price ); ?>>Add to Cart</button>
-            </article>
-          <?php endwhile; ?>
+          <?php
+          while ( have_posts() ) {
+              the_post();
+              get_template_part( 'template-parts/product-card', null, array( 'product' => get_post(), 'prices' => $prices ) );
+          }
+          ?>
         </div>
       <?php endif; ?>
 

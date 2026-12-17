@@ -82,7 +82,7 @@ if ( $show_demo_gallery ) {
         <div class="price-panel bamboo-pricing">
           <h2>Wholesale pricing</h2>
           <p>Available to approved trade accounts.</p>
-          <a class="ordering-link" href="<?php echo esc_url( home_url( '/#wholesale' ) ); ?>">Request wholesale access <span aria-hidden="true">→</span></a>
+          <a class="ordering-link" href="<?php echo esc_url( ecworldtrading_page_url( 'wholesale-inquiry' ) ); ?>">Request wholesale access <span aria-hidden="true">→</span></a>
         </div>
         <?php if ( $is_product ) : ?>
           <div class="bamboo-copy">

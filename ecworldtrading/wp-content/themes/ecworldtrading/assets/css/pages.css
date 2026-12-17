@@ -1,0 +1,158 @@
+.about-page { padding-bottom: clamp(48px, 6vw, 80px); }
+
+.about-hero {
+  padding-block: clamp(48px, 7vw, 104px);
+  background: linear-gradient(90deg, #142e22d9, #142e22a8 55%, #142e2240), #142e22 url("../images/greenhouse.jpg") center 55% / cover no-repeat;
+}
+.about-hero h1 { color: #f7fbf4; font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.05em; line-height: 1.02; }
+.about-hero p { max-width: 46ch; margin-top: 14px; color: #e7efe6; font-size: clamp(1rem, 1.45vw, 1.15rem); }
+
+.page-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.about-copy { max-width: 68ch; }
+.about-copy > * + * { margin-top: 1em; }
+.about-copy h2 { margin-top: 1.6em; font-size: clamp(1.45rem, 2.4vw, 1.9rem); letter-spacing: -.025em; }
+.about-copy h2:first-child { margin-top: 0; }
+.about-copy p { font-size: 1.05rem; }
+.about-copy ul { padding-left: 1.2em; }
+.about-copy a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.page-aside { display: grid; gap: 20px; }
+.about-photo { margin: 0; }
+.about-photo img { width: 100%; height: auto; border-radius: 8px; }
+.about-photo figcaption { margin-top: 8px; color: var(--muted); font-size: .85rem; }
+
+.about-catalog { margin-top: clamp(48px, 6vw, 80px); }
+.about-catalog h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.025em; }
+.work-card h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); letter-spacing: -.025em; }
+.about-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: 22px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.about-categories a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfa;
+}
+.about-categories a:hover { border-color: var(--green); background: var(--sage); }
+.about-category-name { color: var(--ink); font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.about-category-count { display: flex; justify-content: space-between; color: var(--muted); font-size: .88rem; }
+.about-categories a:hover .about-category-count { color: var(--green); }
+
+.work-card {
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid #d3dcc9;
+  border-radius: 8px;
+  background: var(--sage);
+  color: var(--text);
+}
+.work-card p { max-width: 52ch; margin-top: 10px; }
+.work-card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background: var(--green);
+  color: white;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.work-card-button:hover { background: #315b3d; }
+
+@media (max-width: 860px) {
+  .page-columns { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { max-width: 560px; }
+}
+
+.plain-page { padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 80px); }
+.plain-page-heading { padding-bottom: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
+.plain-page-heading h1 { font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.035em; }
+.plain-page-heading p { max-width: 60ch; margin-top: 10px; color: var(--muted); font-size: 1.05rem; }
+.plain-page .page-columns { margin-top: clamp(28px, 4vw, 48px); }
+.contact-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.contact-rows li { display: flex; align-items: flex-start; gap: 18px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.contact-icon { flex: none; width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.contact-rows h2 { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
+.contact-rows p { margin-top: 3px; color: var(--ink); font-size: 1.05rem; line-height: 1.55; }
+.contact-rows p a:not(.contact-directions) { text-decoration: underline; text-decoration-color: #a4b5a3; text-underline-offset: 3px; }
+.contact-rows p a:hover { color: var(--green); text-decoration-color: currentColor; }
+.contact-directions { display: block; width: fit-content; margin-top: 6px; color: var(--green); font-size: .9rem; font-weight: 700; }
+.contact-directions:hover { text-decoration: underline; text-underline-offset: 3px; }
+.contact-map { position: relative; margin-top: clamp(24px, 3vw, 36px); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; aspect-ratio: 16 / 9; background: #e4e7e0; }
+.contact-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Gray stand-in until the lazy-loaded map fires its load event. */
+.contact-map-placeholder {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #e4e7e0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+/* Nine segments fill green one by one, hold, and restart. The green row sits over the gray one
+   and is revealed by clip-path in 9 steps; each step edge lands in a gap between segments. */
+.contact-map-loader, .contact-map-loader-fill { display: flex; gap: 5px; }
+.contact-map-loader { position: relative; }
+.contact-map-loader i {
+  width: 12px;
+  height: 24px;
+  border-radius: 4px;
+  background: #cad2c5;
+}
+.contact-map-loader-fill {
+  position: absolute;
+  inset: 0;
+  animation: contact-map-fill 1.8s infinite;
+}
+.contact-map-loader-fill i { background: var(--green); }
+.contact-map.is-loaded .contact-map-placeholder { opacity: 0; }
+.contact-map.is-loaded .contact-map-loader-fill { animation: none; }
+@keyframes contact-map-fill {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(9, jump-end); }
+  80% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-map-placeholder { transition: none; }
+  .contact-map-loader-fill { animation-duration: 4s; }
+}
+
+.wholesale-steps h2 { font-size: 1.15rem; }
+.wholesale-steps ol { display: grid; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.wholesale-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; counter-increment: step; }
+.wholesale-steps li::before {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green);
+  font-size: .85rem;
+  font-weight: 700;
+  content: counter(step);
+}
+.wholesale-steps strong { color: var(--ink); line-height: 1.4; }
+.wholesale-steps p { grid-column: 2; margin-top: 2px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.plain-page .inquiry { padding: clamp(18px, 2.4vw, 30px); }
+.plain-page .inquiry-form { margin-top: 0; }
