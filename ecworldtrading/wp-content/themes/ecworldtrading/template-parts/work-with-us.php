@@ -1,5 +1,5 @@
 <?php
-// "Work with us" card for the right-hand column of the About and Contact pages.
+// "Work with us" card shared by the mobile homepage and the About and Contact pages.
 ?>
 <section class="work-card" aria-labelledby="work-card-title">
   <h2 id="work-card-title"><?php esc_html_e( 'Work with us', 'ecworldtrading' ); ?></h2>

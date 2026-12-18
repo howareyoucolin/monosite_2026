@@ -11,6 +11,7 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
     $version = wp_get_theme()->get( 'Version' );
     wp_enqueue_style( 'ecworldtrading', get_theme_file_uri( 'assets/css/base.css' ), array(), $version );
+    wp_enqueue_script( 'ecworldtrading-navigation', get_theme_file_uri( 'assets/js/navigation.js' ), array(), $version, true );
     wp_enqueue_script( 'ecworldtrading-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), $version, true );
 
     $is_catalog = ecworldtrading_is_catalog();

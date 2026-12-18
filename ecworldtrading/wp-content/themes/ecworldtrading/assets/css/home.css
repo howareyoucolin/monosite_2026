@@ -141,7 +141,12 @@
   .home-intro { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (width > 740px) {
+  .home-intro .work-card, .inquiry-page-link { display: none; }
+}
+
 @media (max-width: 740px) {
+  .home-intro .inquiry, .inquiry-form-link { display: none; }
   .home-page { padding-bottom: 44px; }
   .ordering-steps { grid-template-columns: 1fr; }
 }

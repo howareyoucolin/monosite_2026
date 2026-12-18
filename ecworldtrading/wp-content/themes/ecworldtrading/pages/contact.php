@@ -61,8 +61,42 @@ $rows = array(
             <div class="contact-map-placeholder" aria-hidden="true">
               <span class="contact-map-loader"><?php echo $segments; ?><span class="contact-map-loader-fill"><?php echo $segments; ?></span></span>
             </div>
-            <noscript><style>.contact-map-placeholder { display: none; }</style></noscript>
-            <iframe onload="this.parentNode.classList.add('is-loaded')" src="<?php echo esc_url( 'https://www.google.com/maps?q=' . $map_query . '&output=embed' ); ?>" title="<?php esc_attr_e( 'Map of E.C. World Trading in Ridgewood, New York', 'ecworldtrading' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <template>
+              <iframe onload="this.parentNode.classList.add('is-loaded')" src="<?php echo esc_url( 'https://www.google.com/maps?q=' . $map_query . '&output=embed' ); ?>" title="<?php esc_attr_e( 'Map of E.C. World Trading in Ridgewood, New York', 'ecworldtrading' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </template>
+            <script>
+              {
+                const template = document.currentScript.previousElementSibling;
+                const map = template.content.querySelector("iframe");
+                const container = template.parentElement;
+                const source = map.src;
+                const mobile = window.matchMedia("(max-width: 740px)");
+                let timer;
+
+                function loadMap() {
+                  container.classList.remove("is-loaded");
+                  map.src = mobile.matches ? source + "&z=14" : source;
+                }
+
+                loadMap();
+                template.replaceWith(map);
+
+                // Recenter the embed once the responsive layout settles.
+                let width = container.clientWidth;
+                let height = container.clientHeight;
+                new ResizeObserver(() => {
+                  if (width === container.clientWidth && height === container.clientHeight) return;
+                  width = container.clientWidth;
+                  height = container.clientHeight;
+                  clearTimeout(timer);
+                  timer = setTimeout(loadMap, 350);
+                }).observe(container);
+              }
+            </script>
+            <noscript>
+              <style>.contact-map-placeholder { display: none; }</style>
+              <iframe src="<?php echo esc_url( 'https://www.google.com/maps?q=' . $map_query . '&output=embed' ); ?>" title="<?php esc_attr_e( 'Map of E.C. World Trading in Ridgewood, New York', 'ecworldtrading' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </noscript>
           </div>
 
         </div>

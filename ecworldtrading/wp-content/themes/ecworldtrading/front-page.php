@@ -32,6 +32,7 @@ $prices = $product_ids ? ecwt_get_product_prices( array_unique( $product_ids ) )
           <h1 id="intro-title">Wholesale plants for retailers</h1>
           <p>EC World Trading supplies tropical foliage and easy-care houseplants to garden centers, plant shops, and independent retailers.</p>
         </section>
+        <?php get_template_part( 'template-parts/work-with-us' ); ?>
         <?php get_template_part( 'template-parts/wholesale-form', null, array( 'id' => 'wholesale' ) ); ?>
       </div>
     </div>
@@ -77,7 +78,8 @@ $prices = $product_ids ? ecwt_get_product_prices( array_unique( $product_ids ) )
           <span class="ordering-icon ordering-icon-form" aria-hidden="true"></span>
           <h3>Request a wholesale account</h3>
           <p>Submit the wholesale inquiry form with your business and contact details so our team can review your application.</p>
-          <a class="ordering-link" href="#wholesale">Open inquiry form <span aria-hidden="true">→</span></a>
+          <a class="ordering-link inquiry-page-link" href="<?php echo esc_url( ecworldtrading_page_url( 'wholesale-inquiry' ) ); ?>">Open inquiry form <span aria-hidden="true">→</span></a>
+          <a class="ordering-link inquiry-form-link" href="#wholesale">Open inquiry form <span aria-hidden="true">→</span></a>
         </li>
         <li>
           <span class="ordering-icon ordering-icon-lock" aria-hidden="true"></span>
