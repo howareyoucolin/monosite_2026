@@ -3,7 +3,11 @@
 .home-hero {
   --hero-shade: linear-gradient(90deg, #142e22d4, #142e22a8 52%, #142e2252);
   padding-block: clamp(34px, 4vw, 60px);
-  background: var(--hero-shade), #142e22 url("../images/greenhouse.jpg") center 55% / cover no-repeat;
+  background: var(--hero-shade), #142e22 url("../images/greenhouse.webp") center 55% / cover no-repeat;
+}
+/* Phones get an 800px copy; header.php preloads the same file for the same media query. */
+@media (max-width: 800px) {
+  .home-hero { background-image: var(--hero-shade), url("../images/greenhouse-800.webp"); }
 }
 .home-intro {
   display: grid;

@@ -47,10 +47,18 @@ if ( $show_demo_gallery ) {
 
     <div class="bamboo-overview<?php echo $images ? '' : ' bamboo-overview-text'; ?>">
       <?php if ( $images ) : ?>
-        <?php $main_image = $images[0]; ?>
+        <?php
+        $main_image = $images[0];
+        // The photo is at most 500px wide, 370px once the page is one column (single.css).
+        $photo_sizes = '(max-width: 740px) 370px, (max-width: 1200px) 42vw, 500px';
+        $srcset = function ( $image ) {
+            return empty( $image['id'] ) ? '' : (string) wp_get_attachment_image_srcset( $image['id'], 'large' );
+        };
+        $main_srcset = $srcset( $main_image );
+        ?>
         <div class="bamboo-gallery">
           <figure class="bamboo-photo">
-            <img id="bamboo-main-photo" src="<?php echo esc_url( $main_image['large'][0] ); ?>" alt="<?php echo esc_attr( $main_image['alt'] ); ?>" width="<?php echo esc_attr( $main_image['large'][1] ); ?>" height="<?php echo esc_attr( $main_image['large'][2] ); ?>" fetchpriority="high">
+            <img id="bamboo-main-photo" src="<?php echo esc_url( $main_image['large'][0] ); ?>"<?php if ( $main_srcset ) : ?> srcset="<?php echo esc_attr( $main_srcset ); ?>"<?php endif; ?> sizes="<?php echo esc_attr( $photo_sizes ); ?>" alt="<?php echo esc_attr( $main_image['alt'] ); ?>" width="<?php echo esc_attr( $main_image['large'][1] ); ?>" height="<?php echo esc_attr( $main_image['large'][2] ); ?>" fetchpriority="high" decoding="async">
             <?php if ( $show_demo_gallery ) : ?>
               <figcaption>Demo photos</figcaption>
             <?php endif; ?>
@@ -59,8 +67,8 @@ if ( $show_demo_gallery ) {
             <div class="bamboo-thumbnails" role="group" aria-label="Choose a product photo" data-bamboo-thumbnails hidden>
               <?php foreach ( $images as $index => $image ) : ?>
                 <button type="button" aria-controls="bamboo-main-photo" aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( 'View photo %d', $index + 1 ) ); ?>"
-                  data-full-src="<?php echo esc_url( $image['large'][0] ); ?>" data-width="<?php echo esc_attr( $image['large'][1] ); ?>" data-height="<?php echo esc_attr( $image['large'][2] ); ?>">
-                  <img src="<?php echo esc_url( $image['image'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
+                  data-full-src="<?php echo esc_url( $image['large'][0] ); ?>" data-srcset="<?php echo esc_attr( $srcset( $image ) ); ?>" data-width="<?php echo esc_attr( $image['large'][1] ); ?>" data-height="<?php echo esc_attr( $image['large'][2] ); ?>">
+                  <img src="<?php echo esc_url( $image['image'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>" width="150" height="150" loading="lazy" decoding="async">
                 </button>
               <?php endforeach; ?>
             </div>

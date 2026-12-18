@@ -3,7 +3,8 @@
  * Product card, used on the home page tabs and the All Plants catalog.
  *
  * Args: product (WP_Post), prices (post ID => price, from ecwt_get_product_prices()),
- * heading ('h2' or 'h3' for the product name, to fit the page outline).
+ * heading ('h2' or 'h3' for the product name, to fit the page outline),
+ * eager (true for cards in the first visible row, which load at once instead of lazily).
  */
 $product = $args['product'];
 $prices = $args['prices'] ?? array();
@@ -19,7 +20,14 @@ $price_label = $has_price
   <a href="<?php echo esc_url( get_permalink( $product ) ); ?>">
     <div class="card-photo">
       <?php if ( has_post_thumbnail( $product ) ) : ?>
-        <?php echo get_the_post_thumbnail( $product, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
+        <?php
+        // Cards are about 300px wide in the 4-column grid (catalog.css), then a third and a half of the screen.
+        echo get_the_post_thumbnail( $product, 'medium_large', array(
+            'alt'     => '',
+            'sizes'   => '(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 300px',
+            'loading' => empty( $args['eager'] ) ? 'lazy' : 'eager',
+        ) );
+        ?>
       <?php endif; ?>
     </div>
     <div class="card-copy">

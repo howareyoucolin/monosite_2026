@@ -25,6 +25,14 @@ npm run deploy
 
 The deploy script previews and uploads theme files. Activate the theme from **Appearance → Themes** on the hosted site.
 
+## Manager role
+
+`wp-content/mu-plugins/ecworldtrading-manager-role.php` adds a **Manager** role. A Manager can do everything an Editor can, and can also add, edit, delete, and change the role of users. They can assign any role except Administrator, including Manager. A Manager cannot edit, delete, or change the role of an Administrator. Plugins, themes, and settings stay limited to Administrators. The same file retires the Author and Contributor roles. Neither role appears in any role dropdown. Each one is deleted once no user holds it, so first move any remaining Authors or Contributors to another role under **Users**. `npm run deploy` does not upload mu-plugins, so copy the file to `wp-content/mu-plugins/` on the host by hand. The role is created on the first request after the copy.
+
+## Search titles and descriptions
+
+Every page title reads “EC World Trading - <page>”, and every page has a search description. `wp-content/themes/ecworldtrading/inc/seo.php` sets both. Pages, posts, and products have an **SEO** box in the editor, where you can override the title or the description. If you leave a field blank, the title comes from the page title, and the description comes from the excerpt or the start of the content. A category's description comes from its **Description** field under **Products → Categories**. The descriptions for Contact, Wholesale Inquiry, Login, and Cart are set in `ecworldtrading_virtual_pages()`. Search engines are told to skip Login, Cart, and catalog search results.
+
 ## About Us page
 
 Create a page with the slug `about-us` and choose the **About** template. The header and footer link to it once it is published. The page's editor content is the main text. The page's featured image, meant to be a warehouse photo, appears beside it, and its caption appears below the image. The page excerpt, set in the page sidebar, appears under the title. The category links and the wholesale call to action come from the template and the catalog.
@@ -41,7 +49,7 @@ WordPress loads `wp-content/mu-plugins/ecworldtrading-products.php` automaticall
 
 Manage products and nested categories under **Products** in WordPress. Use the editor for the description, care notes, and tables, and set a featured image for each product.
 Use the **Images** tab in the product editor sidebar to add, drag to reorder, and remove product images. The first row is the featured image. Removing every row also clears the featured image. The product page displays each attachment only once.
-The All Plants page lives at `/products/`. Each category has its own page at `/products/category/<parent>/<child>/`, and that page includes products from its child categories. Each page lists 20 products, newest first. The header search sends its text as `?q=`, which works on any catalog page. Old `?category=` links redirect to the category's page.
+The All Plants page lives at `/products/`. Each category has its own page at `/products/category/<parent>/<child>/`, and that page includes products from its child categories. Each page lists 20 products, newest first. The header search sends its text as `?q=`, which works on any catalog page. On a category page, it searches only that category. A product matches when every search word appears in its name, description, item number, or category names, including parent categories. The words can come in any order, and plurals match the singular, so “pet friendly ferns” finds ferns in Pet-Friendly Plants. An item number matches with or without its hyphen, so “mk025” finds MK-025, and that product appears first. Matches in the product name rank next. Old `?category=` links redirect to the category's page.
 The site needs **Settings → Permalinks → Post name**. After you deploy the updated plugin, save that screen once so the new URLs resolve.
 Use the **Homepage** checkbox in the product editor to include a product in Featured Plants. Featured Plants shows the eight newest products with that box ticked. New Arrivals shows the eight newest published products.
 

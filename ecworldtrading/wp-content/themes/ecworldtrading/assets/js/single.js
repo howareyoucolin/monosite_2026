@@ -14,6 +14,8 @@
       mainPhoto.alt = image.alt;
       mainPhoto.width = Number(selected.dataset.width);
       mainPhoto.height = Number(selected.dataset.height);
+      // Set srcset before src so the browser fetches one right-sized file, not the full one first.
+      mainPhoto.srcset = selected.dataset.srcset ?? "";
       mainPhoto.src = selected.dataset.fullSrc;
       thumbnails.forEach((button) => button.setAttribute("aria-pressed", button === selected));
     });

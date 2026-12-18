@@ -45,15 +45,72 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 /**
- * Pages the theme serves itself, with no page to create in wp-admin: slug => title and template.
+ * The Home and About heroes paint greenhouse.webp from CSS, which the browser would only find
+ * after downloading the stylesheet. Preload the copy that home.css / pages.css pick for this width.
+ */
+add_action( 'wp_head', function () {
+    if ( ! is_front_page() && ! is_page_template( 'page-about.php' ) ) {
+        return;
+    }
+    $images = array(
+        'greenhouse-800.webp' => '(max-width: 800px)',
+        'greenhouse.webp'     => '(min-width: 800.02px)',
+    );
+    foreach ( $images as $file => $media ) {
+        printf(
+            '<link rel="preload" as="image" type="image/webp" href="%s" media="%s" fetchpriority="high">' . "\n",
+            esc_url( get_theme_file_uri( 'assets/images/' . $file ) ),
+            esc_attr( $media )
+        );
+    }
+}, 2 );
+
+/**
+ * New JPEG and PNG uploads are saved as WebP, including every resized copy WordPress makes.
+ * PNG transparency is kept. Existing uploads are unchanged until their sizes are regenerated.
+ */
+add_filter( 'image_editor_output_format', function ( $formats ) {
+    if ( wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+        $formats['image/jpeg'] = 'image/webp';
+        $formats['image/png']  = 'image/webp';
+    }
+    return $formats;
+} );
+
+// Phone photos are scaled down to 2048px on upload; nothing on the site shows images wider than that.
+add_filter( 'big_image_size_threshold', function () {
+    return 2048;
+} );
+
+/**
+ * Pages the theme serves itself, with no page to create in wp-admin: slug => title, template,
+ * search description, and whether search engines should skip it (noindex).
  * Each gets the URL /<slug>/ (or /?ecwt_page=<slug> with plain permalinks).
  */
 function ecworldtrading_virtual_pages() {
     return array(
-        'login'             => array( 'title' => __( 'Login', 'ecworldtrading' ), 'template' => 'pages/login.php' ),
-        'cart'              => array( 'title' => __( 'Cart', 'ecworldtrading' ), 'template' => 'pages/cart.php' ),
-        'contact'           => array( 'title' => __( 'Contact Us', 'ecworldtrading' ), 'template' => 'pages/contact.php' ),
-        'wholesale-inquiry' => array( 'title' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'template' => 'pages/wholesale-inquiry.php' ),
+        'login'             => array(
+            'title'       => __( 'Login', 'ecworldtrading' ),
+            'template'    => 'pages/login.php',
+            'description' => __( 'Sign in to your EC World Trading trade account to see wholesale prices as you browse the plant catalog.', 'ecworldtrading' ),
+            'noindex'     => true,
+        ),
+        'cart'              => array(
+            'title'       => __( 'Cart', 'ecworldtrading' ),
+            'template'    => 'pages/cart.php',
+            'description' => __( 'Review the plants in your EC World Trading wholesale cart.', 'ecworldtrading' ),
+            'noindex'     => true,
+        ),
+        'contact'           => array(
+            'title'       => __( 'Contact Us', 'ecworldtrading' ),
+            'template'    => 'pages/contact.php',
+            'description' => __( 'Contact EC World Trading, wholesale plant supplier at 55 Onderdonk Ave, Ridgewood, NY 11385. Call 718-821-1369 or email info@ecworldtrading.com.', 'ecworldtrading' ),
+        ),
+        'wholesale-inquiry' => array(
+            'title'       => __( 'Wholesale Inquiry', 'ecworldtrading' ),
+            'template'    => 'pages/wholesale-inquiry.php',
+            'description' => __( 'Apply for an EC World Trading trade account. Approved garden centers, plant shops, and retailers can sign in to see wholesale prices on every plant.', 'ecworldtrading' ),
+        ),
     );
 }
 
@@ -202,10 +259,105 @@ add_action( 'pre_get_posts', function ( $query ) {
     $query->set( 'posts_per_page', 20 );
     $query->set( 'orderby', array( 'date' => 'DESC', 'ID' => 'DESC' ) );
     if ( '' !== $search ) {
-        // Searches the main query without flagging it is_search, so the catalog template still renders.
-        $query->set( 's', $search );
+        // Matches are found below, not through WordPress search, so the query is not flagged
+        // is_search and the catalog template still renders. A category page keeps its own filter.
+        $ids = ecworldtrading_catalog_search_ids( $search );
+        $query->set( 'post__in', $ids ?: array( 0 ) );
+        $query->set( 'orderby', 'post__in' );
     }
 } );
+
+/** Lowercase, with hyphens, slashes, and similar marks read as spaces: "Pet-Friendly" → "pet friendly". */
+function ecworldtrading_search_normalize( $text ) {
+    $text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
+    $text = preg_replace( '/[\-‐‑–—_\/&,.;:()″"\'’]+/u', ' ', mb_strtolower( $text ) );
+    return ' ' . trim( preg_replace( '/\s+/u', ' ', $text ) ) . ' ';
+}
+
+/**
+ * Published product IDs matching every word of the search, best matches first.
+ *
+ * A word matches the product name, description, item number, or the name of any of its
+ * categories (and their parent categories), in any order: "pet friendly fern" finds ferns in
+ * Pet-Friendly Plants, "mk-025" finds item MK-025, and "ferns" also matches "fern".
+ * An item number typed without its hyphen ("mk025") also finds the product.
+ * Ranked: exact item number, then every word in the name, then the rest; newest first within each.
+ */
+function ecworldtrading_catalog_search_ids( $search ) {
+    global $wpdb;
+
+    $words = array_filter( explode( ' ', trim( ecworldtrading_search_normalize( $search ) ) ) );
+    if ( ! $words ) {
+        return array();
+    }
+
+    $products = $wpdb->get_results( $wpdb->prepare(
+        "SELECT ID, post_title, post_content FROM {$wpdb->posts} WHERE post_type = %s AND post_status = 'publish' AND post_password = '' ORDER BY post_date DESC, ID DESC",
+        'ecwt_product'
+    ) );
+    if ( ! $products ) {
+        return array();
+    }
+
+    $items = array();
+    if ( function_exists( 'ecwt_product_details_table_exists' ) && ecwt_product_details_table_exists() ) {
+        $items = $wpdb->get_results( 'SELECT post_id, item_number FROM cz_postmeta WHERE item_number IS NOT NULL', OBJECT_K );
+    }
+
+    // Each product's category names, with every parent category's name too.
+    $all_terms = get_terms( array( 'taxonomy' => 'ecwt_product_category', 'hide_empty' => false ) );
+    $terms_by_id = is_array( $all_terms ) ? array_column( $all_terms, null, 'term_id' ) : array();
+    $category_text = array();
+    $assigned = wp_get_object_terms( wp_list_pluck( $products, 'ID' ), 'ecwt_product_category', array( 'fields' => 'all_with_object_id' ) );
+    foreach ( is_array( $assigned ) ? $assigned : array() as $term ) {
+        for ( $id = $term->term_id, $depth = 0; $id && isset( $terms_by_id[ $id ] ) && $depth < 10; $id = $terms_by_id[ $id ]->parent, $depth++ ) {
+            $category_text[ $term->object_id ] = ( $category_text[ $term->object_id ] ?? '' ) . ' ' . $terms_by_id[ $id ]->name;
+        }
+    }
+
+    // Item numbers match with or without their hyphens and spaces: "mk025" finds MK-025.
+    $search_compact = str_replace( ' ', '', ecworldtrading_search_normalize( $search ) );
+    $ranked = array( array(), array(), array() );
+    foreach ( $products as $product ) {
+        $item = isset( $items[ $product->ID ] ) ? ecworldtrading_search_normalize( $items[ $product->ID ]->item_number ) : ' ';
+        $name = ecworldtrading_search_normalize( $product->post_title );
+        $text = $name . $item . ecworldtrading_search_normalize( ( $category_text[ $product->ID ] ?? '' ) . ' ' . excerpt_remove_blocks( $product->post_content ) );
+
+        $in_name = true;
+        foreach ( $words as $word ) {
+            if ( null === $in_name ) {
+                break;
+            }
+            // Words match at the start of a word ("pot" finds "pothos"). Plurals also match the
+            // singular: "ferns" finds "fern", "lilies" finds "lily".
+            $forms = array( ' ' . $word );
+            if ( mb_strlen( $word ) > 4 && 'ies' === mb_substr( $word, -3 ) ) {
+                $forms[] = ' ' . mb_substr( $word, 0, -3 ) . 'y';
+            } elseif ( mb_strlen( $word ) > 3 && 's' === mb_substr( $word, -1 ) ) {
+                $forms[] = ' ' . mb_substr( $word, 0, -1 );
+            }
+            $found = $found_in_name = false;
+            foreach ( $forms as $form ) {
+                $found = $found || false !== mb_strpos( $text, $form );
+                $found_in_name = $found_in_name || false !== mb_strpos( $name, $form );
+            }
+            if ( ! $found ) {
+                $in_name = null; // Not a match, unless the search is this product's item number.
+                break;
+            }
+            $in_name = $in_name && $found_in_name;
+        }
+
+        $item_match = '' !== trim( $item ) && str_replace( ' ', '', $item ) === $search_compact;
+        if ( $item_match ) {
+            $ranked[0][] = (int) $product->ID;
+        } elseif ( $in_name !== null ) {
+            $ranked[ $in_name ? 1 : 2 ][] = (int) $product->ID;
+        }
+    }
+
+    return array_merge( ...$ranked );
+}
 
 add_filter( 'document_title_parts', function ( $parts ) {
     if ( is_post_type_archive( 'ecwt_product' ) ) {
@@ -214,16 +366,14 @@ add_filter( 'document_title_parts', function ( $parts ) {
     return $parts;
 } );
 
-function ecworldtrading_category_tree( $children, $parent_id, $current_id, $search ) {
+// Category links are plain category URLs: choosing a category clears the search.
+function ecworldtrading_category_tree( $children, $parent_id, $current_id ) {
     if ( empty( $children[ $parent_id ] ) ) {
         return;
     }
     echo 0 === $parent_id ? '' : '<ul>';
     foreach ( $children[ $parent_id ] as $term ) {
         $url = get_term_link( $term );
-        if ( '' !== $search ) {
-            $url = add_query_arg( 'q', rawurlencode( $search ), $url );
-        }
         $is_current = $term->term_id === $current_id;
         printf(
             '<li><a class="category-label%s" href="%s"%s>%s <span class="category-count">(%s)</span></a>',
@@ -233,7 +383,7 @@ function ecworldtrading_category_tree( $children, $parent_id, $current_id, $sear
             esc_html( $term->name ),
             esc_html( number_format_i18n( $term->count ) )
         );
-        ecworldtrading_category_tree( $children, $term->term_id, $current_id, $search );
+        ecworldtrading_category_tree( $children, $term->term_id, $current_id );
         echo '</li>';
     }
     echo 0 === $parent_id ? '' : '</ul>';
@@ -282,6 +432,7 @@ function ecworldtrading_product_gallery( $product_id ) {
             continue;
         }
         $images[] = array(
+            'id'    => $image_id,
             'large' => $large,
             'image' => wp_get_attachment_image_url( $image_id, 'thumbnail' ) ?: $large[0],
             'alt'   => get_post_meta( $image_id, '_wp_attachment_image_alt', true ),
@@ -290,3 +441,5 @@ function ecworldtrading_product_gallery( $product_id ) {
 
     return array( $images, $gallery_block, $has_saved_gallery );
 }
+
+require_once __DIR__ . '/inc/seo.php';

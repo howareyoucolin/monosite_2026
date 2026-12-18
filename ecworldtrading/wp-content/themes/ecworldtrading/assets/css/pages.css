@@ -2,7 +2,11 @@
 
 .about-hero {
   padding-block: clamp(48px, 7vw, 104px);
-  background: linear-gradient(90deg, #142e22d9, #142e22a8 55%, #142e2240), #142e22 url("../images/greenhouse.jpg") center 55% / cover no-repeat;
+  background: linear-gradient(90deg, #142e22d9, #142e22a8 55%, #142e2240), #142e22 url("../images/greenhouse.webp") center 55% / cover no-repeat;
+}
+/* Phones get an 800px copy; header.php preloads the same file for the same media query. */
+@media (max-width: 800px) {
+  .about-hero { background-image: linear-gradient(90deg, #142e22d9, #142e22a8 55%, #142e2240), url("../images/greenhouse-800.webp"); }
 }
 .about-hero h1 { color: #f7fbf4; font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.05em; line-height: 1.02; }
 .about-hero p { max-width: 46ch; margin-top: 14px; color: #e7efe6; font-size: clamp(1rem, 1.45vw, 1.15rem); }

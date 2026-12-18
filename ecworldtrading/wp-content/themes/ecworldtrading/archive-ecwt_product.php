@@ -18,7 +18,6 @@ foreach ( is_array( $terms ) ? $terms : array() as $term ) {
     $children[ $term->parent ][] = $term;
 }
 $all_count = (int) wp_count_posts( 'ecwt_product' )->publish;
-$all_url = '' !== $search ? add_query_arg( 'q', rawurlencode( $search ), $products_url ) : $products_url;
 
 $prices = $wp_query->posts ? ecwt_get_product_prices( wp_list_pluck( $wp_query->posts, 'ID' ) ) : array();
 $pages = paginate_links( array(
@@ -54,11 +53,11 @@ if ( '' !== $search ) {
         </summary>
       <ul class="category-tree">
         <li>
-          <a class="category-label<?php echo $current ? '' : ' category-current'; ?>" href="<?php echo esc_url( $all_url ); ?>"<?php if ( ! $current ) : ?> aria-current="page"<?php endif; ?>>
+          <a class="category-label<?php echo $current ? '' : ' category-current'; ?>" href="<?php echo esc_url( $products_url ); ?>"<?php if ( ! $current ) : ?> aria-current="page"<?php endif; ?>>
             <?php esc_html_e( 'All Plants', 'ecworldtrading' ); ?> <span class="category-count">(<?php echo esc_html( number_format_i18n( $all_count ) ); ?>)</span>
           </a>
         </li>
-        <?php ecworldtrading_category_tree( $children, 0, $current ? $current->term_id : 0, $search ); ?>
+        <?php ecworldtrading_category_tree( $children, 0, $current ? $current->term_id : 0 ); ?>
       </ul>
       </details>
       <?php // A dropdown on phones and tablets (closed before first paint), always open on wide screens. Without JavaScript it stays open. ?>
@@ -88,7 +87,7 @@ if ( '' !== $search ) {
           <?php
           while ( have_posts() ) {
               the_post();
-              get_template_part( 'template-parts/product-card', null, array( 'product' => get_post(), 'prices' => $prices ) );
+              get_template_part( 'template-parts/product-card', null, array( 'product' => get_post(), 'prices' => $prices, 'eager' => $wp_query->current_post < 4 ) );
           }
           ?>
         </div>
