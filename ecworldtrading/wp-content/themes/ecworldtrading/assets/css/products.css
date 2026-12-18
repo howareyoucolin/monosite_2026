@@ -12,7 +12,10 @@
   border-radius: 6px;
   background: #f8faf6;
 }
-.products-sidebar h2 { margin-bottom: 10px; font-size: 1.05rem; }
+.products-sidebar h2 { font-size: 1.05rem; }
+.category-filter summary { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; list-style: none; }
+.category-filter summary::-webkit-details-marker { display: none; }
+.category-filter-current { display: none; }
 .category-tree, .category-tree ul { margin: 0; padding: 0; list-style: none; }
 .category-tree > li + li { margin-top: 12px; }
 .category-tree ul {
@@ -76,19 +79,37 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1000px) {
-  .products-list .plant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 860px) {
   .products-catalog { grid-template-columns: minmax(0, 1fr); }
+  .products-sidebar { padding: 0; }
+  .category-filter summary {
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .category-filter summary::after {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 4px 0 0;
+    border: solid var(--green);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .category-filter[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .category-filter-current { display: block; margin-left: auto; overflow: hidden; color: var(--muted); font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
+  .category-filter[open] summary { border-bottom: 1px solid var(--line); }
+  .category-filter .category-tree { padding: 12px 14px 14px; }
   .category-tree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
   .category-tree > li:first-child { grid-column: 1 / -1; }
   .category-tree > li + li { margin-top: 0; }
 }
 
-@media (max-width: 740px) {
-  .products-list .plant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) {
+  .category-tree { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 440px) {

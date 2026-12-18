@@ -156,3 +156,10 @@
 .wholesale-steps p { grid-column: 2; margin-top: 2px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .plain-page .inquiry { padding: clamp(18px, 2.4vw, 30px); }
 .plain-page .inquiry-form { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .about-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .about-categories a { gap: 12px; padding: 14px; }
+  .about-category-name { font-size: .98rem; }
+  .contact-map { aspect-ratio: 4 / 3; }
+}

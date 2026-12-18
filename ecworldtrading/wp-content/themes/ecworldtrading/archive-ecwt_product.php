@@ -47,7 +47,11 @@ if ( '' !== $search ) {
 ?>
   <main class="shell products-catalog" id="main">
     <aside class="products-sidebar" aria-labelledby="categories-title">
-      <h2 id="categories-title"><?php esc_html_e( 'Categories', 'ecworldtrading' ); ?></h2>
+      <details class="category-filter" open>
+        <summary>
+          <h2 id="categories-title"><?php esc_html_e( 'Categories', 'ecworldtrading' ); ?></h2>
+          <span class="category-filter-current"><?php echo esc_html( $heading ); ?></span>
+        </summary>
       <ul class="category-tree">
         <li>
           <a class="category-label<?php echo $current ? '' : ' category-current'; ?>" href="<?php echo esc_url( $all_url ); ?>"<?php if ( ! $current ) : ?> aria-current="page"<?php endif; ?>>
@@ -56,6 +60,17 @@ if ( '' !== $search ) {
         </li>
         <?php ecworldtrading_category_tree( $children, 0, $current ? $current->term_id : 0, $search ); ?>
       </ul>
+      </details>
+      <?php // A dropdown on phones and tablets (closed before first paint), always open on wide screens. Without JavaScript it stays open. ?>
+      <script>
+        (() => {
+          const filter = document.currentScript.previousElementSibling;
+          const narrow = matchMedia('(max-width: 860px)');
+          filter.open = !narrow.matches;
+          narrow.addEventListener('change', () => { filter.open = !narrow.matches; });
+          filter.querySelector('summary').addEventListener('click', (event) => { if (!narrow.matches) event.preventDefault(); });
+        })();
+      </script>
     </aside>
 
     <section class="products-list" aria-labelledby="products-title">
@@ -66,7 +81,7 @@ if ( '' !== $search ) {
       <?php if ( '' !== $results ) : ?>
         <p class="catalog-results" role="status"><?php echo esc_html( $results ); ?></p>
       <?php endif; ?>
-      <p class="cart-status" role="status" data-cart-status></p>
+      <?php get_template_part( 'template-parts/cart-confirmation' ); ?>
 
       <?php if ( have_posts() ) : ?>
         <div class="plant-grid">

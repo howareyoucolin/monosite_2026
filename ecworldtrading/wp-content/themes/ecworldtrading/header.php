@@ -38,31 +38,17 @@ $pages = array(
                 </button>
             </form>
             <div class="header-actions">
-                <details name="header-action">
-                    <summary class="header-login">
-                        <span class="account-icon" aria-hidden="true"></span>
-                        <span class="account-label">
-                            <span><?php esc_html_e( 'Sign in', 'ecworldtrading' ); ?></span>
-                            <strong><?php esc_html_e( 'Account', 'ecworldtrading' ); ?></strong>
-                        </span>
-                    </summary>
-                    <div class="header-panel">
-                        <strong><?php esc_html_e( 'Trade account', 'ecworldtrading' ); ?></strong>
-                        <a href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Sign in', 'ecworldtrading' ); ?></a>
-                        <a href="<?php echo esc_url( $pages['wholesale-inquiry']['url'] ); ?>"><?php esc_html_e( 'About wholesale access', 'ecworldtrading' ); ?></a>
-                    </div>
-                </details>
-                <details name="header-action">
-                    <summary class="header-cart" aria-label="<?php esc_attr_e( 'Shopping cart, 0 items', 'ecworldtrading' ); ?>">
-                        <span class="cart-symbol" aria-hidden="true"><span class="cart-icon"></span></span>
-                        <span class="cart-count" aria-hidden="true">0</span>
-                    </summary>
-                    <div class="header-panel">
-                        <strong data-cart-heading><?php esc_html_e( 'Your cart is empty', 'ecworldtrading' ); ?></strong>
-                        <ul class="cart-items" data-cart-items hidden></ul>
-                        <a href="<?php echo esc_url( $pages['products']['url'] ); ?>"><?php esc_html_e( 'Browse plants', 'ecworldtrading' ); ?></a>
-                    </div>
-                </details>
+                <a class="header-login" href="<?php echo esc_url( ecworldtrading_page_url( 'login' ) ); ?>">
+                    <span class="account-icon" aria-hidden="true"></span>
+                    <span class="account-label">
+                        <span><?php esc_html_e( 'Sign in', 'ecworldtrading' ); ?></span>
+                        <strong><?php esc_html_e( 'Account', 'ecworldtrading' ); ?></strong>
+                    </span>
+                </a>
+                <a class="header-cart" href="<?php echo esc_url( ecworldtrading_page_url( 'cart' ) ); ?>" aria-label="<?php esc_attr_e( 'Shopping cart, 0 items', 'ecworldtrading' ); ?>">
+                    <span class="cart-symbol" aria-hidden="true"><span class="cart-icon"></span></span>
+                    <span class="cart-count" aria-hidden="true">0</span>
+                </a>
             </div>
         </div>
         <nav class="header-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'ecworldtrading' ); ?>">

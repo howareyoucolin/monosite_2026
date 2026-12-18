@@ -2,30 +2,21 @@
 
 // Demo cart: keeps product quantities in sessionStorage and renders them in the header on every page.
 (() => {
-  const cartSummary = document.querySelector(".header-cart");
-  if (!cartSummary) return;
+  const cartLink = document.querySelector(".header-cart");
+  if (!cartLink) return;
 
   const cartKey = "ecworld-demo-cart";
-  const cartCount = cartSummary.querySelector(".cart-count");
-  const cartHeading = document.querySelector("[data-cart-heading]");
-  const cartList = document.querySelector("[data-cart-items]");
-  const cartStatus = document.querySelector("[data-cart-status]");
+  const cartCount = cartLink.querySelector(".cart-count");
+  const confirmation = document.querySelector(".cart-confirmation");
   let cart = new Map();
 
   function renderCart() {
     let count = 0;
-    const lines = [];
-    for (const { label, quantity } of cart.values()) {
+    for (const { quantity } of cart.values()) {
       count += quantity;
-      const line = document.createElement("li");
-      line.textContent = `${label} × ${quantity}`;
-      lines.push(line);
     }
     cartCount.textContent = count;
-    cartSummary.setAttribute("aria-label", `Shopping cart, ${count} ${count === 1 ? "item" : "items"}`);
-    cartHeading.textContent = count ? "Your cart" : "Your cart is empty";
-    cartList.replaceChildren(...lines);
-    cartList.hidden = count === 0;
+    cartLink.setAttribute("aria-label", `Shopping cart, ${count} ${count === 1 ? "item" : "items"}`);
   }
 
   function loadCart() {
@@ -57,6 +48,9 @@
       // The current page still has the cart in memory.
     }
     renderCart();
-    if (cartStatus) cartStatus.textContent = `${label} added to cart. Quantity ${quantity}.`;
+    if (confirmation) {
+      confirmation.querySelector("#cart-confirmation-item").textContent = `${label} · Quantity: ${quantity}`;
+      confirmation.showModal();
+    }
   });
 })();

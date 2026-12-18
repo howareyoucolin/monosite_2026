@@ -43,7 +43,7 @@ $prices = $product_ids ? ecwt_get_product_prices( array_unique( $product_ids ) )
           <button id="tab-<?php echo esc_attr( $key ); ?>" type="button" role="tab" aria-selected="<?php echo $selected ? 'true' : 'false'; ?>" aria-controls="panel-<?php echo esc_attr( $key ); ?>"<?php if ( ! $selected ) : ?> tabindex="-1"<?php endif; ?>><?php echo esc_html( $collection['label'] ); ?></button>
         <?php endforeach; ?>
       </div>
-      <p class="cart-status" role="status" data-cart-status></p>
+      <?php get_template_part( 'template-parts/cart-confirmation' ); ?>
       <?php foreach ( $collections as $key => $collection ) : ?>
         <div class="catalog-panel" id="panel-<?php echo esc_attr( $key ); ?>" role="tabpanel" aria-labelledby="tab-<?php echo esc_attr( $key ); ?>" tabindex="0"<?php if ( 'featured' !== $key ) : ?> hidden<?php endif; ?>>
           <?php if ( $collection['products'] ) : ?>

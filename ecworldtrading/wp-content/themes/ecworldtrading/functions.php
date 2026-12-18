@@ -49,6 +49,8 @@ add_action( 'wp_enqueue_scripts', function () {
  */
 function ecworldtrading_virtual_pages() {
     return array(
+        'login'             => array( 'title' => __( 'Login', 'ecworldtrading' ), 'template' => 'pages/login.php' ),
+        'cart'              => array( 'title' => __( 'Cart', 'ecworldtrading' ), 'template' => 'pages/cart.php' ),
         'contact'           => array( 'title' => __( 'Contact Us', 'ecworldtrading' ), 'template' => 'pages/contact.php' ),
         'wholesale-inquiry' => array( 'title' => __( 'Wholesale Inquiry', 'ecworldtrading' ), 'template' => 'pages/wholesale-inquiry.php' ),
     );

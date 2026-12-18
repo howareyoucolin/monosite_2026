@@ -10,7 +10,7 @@ npm run wp -- theme list
 - WordPress lives at <http://localhost:8400/> and its admin lives at <http://localhost:8400/wp-admin/>.
 - MariaDB is available at `127.0.0.1:8401` and phpMyAdmin at <http://localhost:8402/>.
 - WordPress core and the database use Docker volumes. Theme files live under `wp-content/themes/ecworldtrading/`.
-- The static design demo lives under `temp/`.
+- The static demo in `temp/` is for reference only. Skip it when editing or testing the WordPress site unless explicitly asked to work on the demo.
 
 On a fresh database, finish setup in the browser and activate **EC World Trading** if prompted.
 
@@ -31,7 +31,7 @@ Create a page with the slug `about-us` and choose the **About** template. The he
 
 ## Pages served by the theme
 
-Contact Us (`/contact/`) and Wholesale Inquiry (`/wholesale-inquiry/`) need no page in wp-admin. The theme registers their URLs and renders `pages/contact.php` and `pages/wholesale-inquiry.php`. Edit their text in those files. To add another page like these, add an entry to `ecworldtrading_virtual_pages()` in `functions.php` and create its template under `pages/`. If the URL rules are missing after a deploy, the theme rebuilds them on the next request.
+Login (`/login/`), Cart (`/cart/`), Contact Us (`/contact/`), and Wholesale Inquiry (`/wholesale-inquiry/`) need no page in wp-admin. The theme registers their URLs and renders `pages/login.php`, `pages/cart.php`, `pages/contact.php`, and `pages/wholesale-inquiry.php`. Edit their text in those files. To add another page like these, add an entry to `ecworldtrading_virtual_pages()` in `functions.php` and create its template under `pages/`. If the URL rules are missing after a deploy, the theme rebuilds them on the next request.
 
 The wholesale inquiry form is shared by the home page and the Wholesale Inquiry page through `template-parts/wholesale-form.php`. The Work with us card is shared by About and Contact through `template-parts/work-with-us.php`.
 

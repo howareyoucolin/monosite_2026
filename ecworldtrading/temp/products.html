@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse wholesale houseplants and tropical foliage from EC World Trading.">
   <title>All Plants | EC World Trading</title>
-  <link rel="stylesheet" href="styles.css?v=59">
-  <script src="site.js?v=31" defer></script>
+  <link rel="stylesheet" href="styles.css?v=62">
+  <script src="site.js?v=33" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -120,7 +120,13 @@
       </div>
       <p class="catalog-results" role="status" data-catalog-results hidden></p>
       <p class="catalog-results" data-pricing-preview hidden>Sample wholesale prices</p>
-      <p class="cart-status" role="status" data-cart-status></p>
+      <dialog class="cart-confirmation" closedby="any" aria-labelledby="cart-confirmation-title" aria-describedby="cart-confirmation-item">
+        <h2 id="cart-confirmation-title">Added to cart</h2>
+        <p id="cart-confirmation-item"></p>
+        <form method="dialog">
+          <button type="submit" autofocus>OK</button>
+        </form>
+      </dialog>
       <div class="plant-grid">
         <article class="plant-card" data-cart-variant="?plant=monstera&amp;size=4" data-search="4″ grow pot Monstera deliciosa Broad, glossy leaves with distinctive splits." data-categories="tropical foliage">
           <a href="single.html">

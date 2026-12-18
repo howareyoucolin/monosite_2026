@@ -35,7 +35,7 @@ if (catalogSection) {
   const moreControls = catalogSection.querySelector("[data-catalog-more-controls]");
   const moreCopy = moreControls?.querySelector("[data-catalog-more-copy]");
   const more = moreControls?.querySelector("[data-catalog-more]");
-  const cartStatus = catalogSection.querySelector("[data-cart-status]");
+  const confirmation = catalogSection.querySelector(".cart-confirmation");
   const previewCount = 8;
   let matching = [];
 
@@ -101,7 +101,10 @@ if (catalogSection) {
       // The current page still has the cart in memory.
     }
     renderCart();
-    cartStatus.textContent = `${label} added to cart. Quantity ${quantity}.`;
+    if (confirmation) {
+      confirmation.querySelector("#cart-confirmation-item").textContent = `${label} · Quantity: ${quantity}`;
+      confirmation.showModal();
+    }
   });
 
   function showCards(expanded) {

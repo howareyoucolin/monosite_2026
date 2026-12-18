@@ -32,7 +32,7 @@
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 700 clamp(.76rem, 1.55vw, 1.125rem)/1.25 var(--body);
+  font: 700 clamp(.95rem, 1.55vw, 1.125rem)/1.25 var(--body);
   text-align: center;
 }
 .catalog-tabs button:hover, .catalog-tabs [aria-selected="true"] { color: var(--green); }
